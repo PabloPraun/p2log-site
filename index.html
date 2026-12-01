@@ -3,1344 +3,563 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P2 LOG Soluções — Gestão Administrativa para Transportadoras</title>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<title>P2 LOG Soluções — Consultoria e Gestão para Transportadoras</title>
+<meta name="description" content="Consultoria administrativa e operacional para transportadoras: mentoria para gestores, cadastro e consulta de motoristas, gerenciamento de riscos, planilhas de gestão e especialização no sistema ATUA. Rio Verde, GO — atendimento em todo o Brasil.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="canonical" href="https://p2log.com.br/">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="P2 LOG Soluções">
+<meta property="og:title" content="P2 LOG Soluções — Gestão que transforma transportadoras">
+<meta property="og:description" content="Diagnóstico, processos, tecnologia e indicadores para transportadoras que querem crescer com controle.">
+<meta property="og:url" content="https://p2log.com.br/">
+<meta property="og:image" content="https://p2log.com.br/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,700;0,900;1,700;1,900&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfessionalService",
+  "name": "P2 LOG Soluções",
+  "url": "https://p2log.com.br/",
+  "logo": "https://p2log.com.br/apple-touch-icon.png",
+  "image": "https://p2log.com.br/og-image.png",
+  "description": "Consultoria administrativa e operacional especializada em transportadoras.",
+  "telephone": "+55-62-98118-9378",
+  "email": "contato@p2log.com.br",
+  "foundingDate": "2025",
+  "founder": { "@type": "Person", "name": "Pablo Praun" },
+  "address": { "@type": "PostalAddress", "addressLocality": "Rio Verde", "addressRegion": "GO", "addressCountry": "BR" },
+  "areaServed": { "@type": "Country", "name": "Brasil" },
+  "sameAs": ["https://www.linkedin.com/in/pablopraun"]
+}
+</script>
+
 <style>
   :root {
     --gold: #D4A017;
-    --gold-light: #e8b82a;
-    --gold-pale: rgba(212, 160, 23, 0.12);
+    --gold-light: #E8B82A;
+    --gold-pale: rgba(212, 160, 23, 0.10);
+    --gold-line: rgba(212, 160, 23, 0.28);
     --black: #0a0a0a;
     --dark: #111111;
-    --dark2: #1a1a1a;
-    --dark3: #222222;
+    --dark2: #181818;
+    --dark3: #202020;
     --white: #f5f3ef;
-    --gray: #8a8a8a;
-    --gray-light: #3a3a3a;
+    --text: #b4b0a8;
+    --muted: #8a8a8a;
+    --line: #2a2a2a;
+    --radius: 4px;
+    --gutter: clamp(16px, 5vw, 64px);
+    --maxw: 1200px;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'Sora', system-ui, -apple-system, 'Segoe UI', sans-serif;
   }
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-
-  html { scroll-behavior: smooth; }
-
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
   body {
     background: var(--black);
     color: var(--white);
-    font-family: 'Sora', sans-serif;
+    font-family: var(--sans);
+    line-height: 1.6;
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
+  img, svg { display: block; }
+  a { color: inherit; }
+  ::selection { background: var(--gold); color: var(--black); }
+  :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
 
-  /*  GRAIN OVERLAY  */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.6;
+  .icon { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+
+  .container { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 var(--gutter); }
+  .skip-link { position: absolute; left: -9999px; top: 8px; background: var(--gold); color: var(--black); padding: 10px 16px; z-index: 1000; font-weight: 600; }
+  .skip-link:focus { left: 8px; }
+
+  /* ---------- NAV ---------- */
+  .nav {
+    position: fixed; inset: 0 0 auto 0; z-index: 100;
+    background: rgba(10,10,10,0.72);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid transparent;
+    transition: background .3s, border-color .3s;
   }
+  .nav.scrolled { background: rgba(10,10,10,0.92); border-bottom-color: rgba(212,160,23,0.15); }
+  .nav-inner { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 24px; }
 
-  /*  NAV  */
-  nav {
-    position: fixed;
-    top: 0;
-    width: 100%;
-    z-index: 100;
-    padding: 20px 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background: rgba(10,10,10,0.85);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid rgba(212,160,23,0.15);
-    transition: all 0.3s ease;
-  }
+  .logo { display: inline-flex; flex-direction: column; text-decoration: none; line-height: 1; }
+  .logo-word { font-family: 'Bebas Neue', sans-serif; font-size: 32px; letter-spacing: 1px; color: var(--white); }
+  .logo-word b { color: var(--gold); font-weight: 400; }
+  .logo-word span { margin-left: 6px; letter-spacing: 2px; }
+  .logo-rule { height: 1.5px; background: linear-gradient(90deg, var(--gold), rgba(212,160,23,0.15)); margin-top: 2px; }
+  .logo-tag { font-size: 7.5px; color: var(--muted); letter-spacing: .2em; text-transform: uppercase; margin-top: 4px; }
 
-  .nav-logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-
-  .nav-logo-icon {
-    width: 36px;
-    height: 36px;
-    background: var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-weight: 900;
-    font-size: 16px;
-    color: var(--black);
-    letter-spacing: -1px;
-  }
-
-  .nav-logo-text {
-    font-family: 'Sora', sans-serif;
-    font-weight: 600;
-    font-size: 15px;
-    color: var(--white);
-    letter-spacing: 0.05em;
-  }
-
-  .nav-logo-text span { color: var(--gold); }
-
-  .nav-links {
-    display: flex;
-    gap: 40px;
-    list-style: none;
-  }
-
-  .nav-links a {
-    font-size: 13px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--gray);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; font-weight: 500; letter-spacing: .06em; color: var(--text); text-decoration: none; transition: color .2s; }
   .nav-links a:hover { color: var(--gold); }
 
-  .nav-cta {
-    padding: 10px 28px;
-    border: 1px solid var(--gold);
-    background: transparent;
-    color: var(--gold);
-    font-family: 'Sora', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s;
-    cursor: pointer;
-  }
+  .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .menu-btn { display: none; width: 44px; height: 44px; background: none; border: 1px solid var(--line); color: var(--white); cursor: pointer; align-items: center; justify-content: center; border-radius: var(--radius); }
 
-  .nav-cta:hover {
-    background: var(--gold);
-    color: var(--black);
+  /* ---------- BUTTONS ---------- */
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    padding: 15px 30px; border-radius: var(--radius);
+    font-family: var(--sans); font-size: 14px; font-weight: 600; letter-spacing: .03em;
+    text-decoration: none; cursor: pointer; border: 1px solid transparent;
+    transition: background .25s, color .25s, border-color .25s, transform .25s;
+    white-space: nowrap;
   }
+  .btn .icon { width: 18px; height: 18px; }
+  .btn-gold { background: var(--gold); color: var(--black); }
+  .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+  .btn-outline { border-color: var(--gold-line); color: var(--white); }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .btn-dark { background: var(--black); color: var(--gold); }
+  .btn-dark:hover { background: var(--dark3); transform: translateY(-1px); }
+  .btn-sm { padding: 10px 20px; font-size: 13px; }
 
-  /*  HERO  */
-  #hero {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    position: relative;
-    padding: 120px 60px 80px;
-    overflow: hidden;
+  /* ---------- SECTIONS ---------- */
+  section { padding: clamp(80px, 11vw, 140px) 0; }
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 12px;
+    font-size: 11.5px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 18px;
   }
+  .eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  h1, h2, h3, .stat b, .step-num, .mock-kpi strong, .badge-float b, .service-num { font-variant-numeric: lining-nums; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 900; line-height: 1.08; color: var(--white); }
+  h2 { font-size: clamp(34px, 4.4vw, 54px); letter-spacing: -.01em; }
+  h1 em, h2 em { font-style: italic; color: var(--gold); }
+  .lead { font-size: 17px; font-weight: 300; color: var(--text); line-height: 1.75; }
+  .section-head { max-width: 720px; margin-bottom: clamp(48px, 6vw, 72px); }
+  .section-head.center { text-align: center; margin-left: auto; margin-right: auto; }
+  .section-head.center .eyebrow::after { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-head .lead { margin-top: 20px; }
 
-  .hero-bg-lines {
-    position: absolute;
-    inset: 0;
+  /* ---------- HERO ---------- */
+  .hero { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; padding: 140px 0 96px; overflow: hidden; }
+  .hero::before {
+    content: ''; position: absolute; inset: 0;
     background:
-      linear-gradient(90deg, rgba(212,160,23,0.04) 1px, transparent 1px),
-      linear-gradient(180deg, rgba(212,160,23,0.04) 1px, transparent 1px);
+      linear-gradient(90deg, rgba(212,160,23,0.045) 1px, transparent 1px),
+      linear-gradient(180deg, rgba(212,160,23,0.045) 1px, transparent 1px);
     background-size: 80px 80px;
+    mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 80%);
+    -webkit-mask-image: radial-gradient(ellipse 80% 70% at 60% 40%, #000 30%, transparent 80%);
   }
-
-  .hero-bg-glow {
-    position: absolute;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(212,160,23,0.08) 0%, transparent 70%);
-    top: 50%;
-    right: -100px;
-    transform: translateY(-50%);
-    pointer-events: none;
+  .hero::after {
+    content: ''; position: absolute; width: 720px; height: 720px; right: -160px; top: 50%; transform: translateY(-50%);
+    background: radial-gradient(circle, rgba(212,160,23,0.10) 0%, transparent 65%); pointer-events: none;
   }
+  .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1.2fr) minmax(0,.8fr); gap: 64px; align-items: center; }
+  .hero h1 { font-size: clamp(34px, 5.2vw, 76px); line-height: 1.0; margin-bottom: 28px; }
+  .hero .lead { max-width: 540px; margin-bottom: 40px; }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .hero-trust { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--line); max-width: 560px; }
+  .hero-trust li { list-style: none; display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--text); }
+  .hero-trust .icon { width: 18px; height: 18px; color: var(--gold); }
 
-  .hero-content {
-    position: relative;
-    z-index: 2;
-    max-width: 760px;
+  /* Dashboard mockup */
+  .mock {
+    background: linear-gradient(180deg, var(--dark2), var(--dark));
+    border: 1px solid var(--line); border-top: 2px solid var(--gold);
+    border-radius: 6px; padding: 26px; box-shadow: 0 40px 80px -30px rgba(0,0,0,.8), 0 0 0 1px rgba(212,160,23,.04);
   }
+  .mock-top { display: flex; align-items: center; justify-content: space-between; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+  .mock-title { font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+  .mock-pill { font-size: 10px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-line); padding: 4px 10px; border-radius: 20px; }
+  .mock-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 22px; }
+  .mock-kpi { background: var(--black); border: 1px solid var(--line); border-radius: 4px; padding: 14px 12px; }
+  .mock-kpi small { display: block; font-size: 10px; color: var(--muted); letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px; }
+  .mock-kpi strong { font-family: var(--serif); font-size: 20px; color: var(--white); white-space: nowrap; }
+  .mock-kpi em { display: block; font-style: normal; font-size: 11px; color: #6fcf97; margin-top: 2px; }
+  .mock-chart { display: flex; align-items: flex-end; gap: 8px; height: 110px; padding: 0 2px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
+  .mock-chart span { flex: 1; background: linear-gradient(180deg, var(--gold), rgba(212,160,23,.35)); border-radius: 2px 2px 0 0; transform-origin: bottom; animation: grow 1.2s cubic-bezier(.2,.8,.2,1) both; }
+  .mock-chart span:nth-child(odd) { opacity: .75; }
+  .mock-months { display: flex; gap: 8px; font-size: 10px; color: var(--muted); margin-bottom: 20px; }
+  .mock-months span { flex: 1; text-align: center; }
+  .mock-rows { display: grid; gap: 12px; }
+  .mock-row { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; font-size: 12px; color: var(--text); }
+  .mock-row b { font-weight: 600; color: var(--white); }
+  .mock-bar { grid-column: 1 / -1; height: 5px; background: var(--dark3); border-radius: 3px; overflow: hidden; }
+  .mock-bar i { display: block; height: 100%; background: var(--gold); border-radius: 3px; animation: fill 1.4s cubic-bezier(.2,.8,.2,1) both .3s; }
+  .mock-note { margin-top: 18px; font-size: 10.5px; color: #5c5c5c; text-align: right; }
+  @keyframes grow { from { transform: scaleY(0); } }
+  @keyframes fill { from { width: 0; } }
 
-  .hero-eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 32px;
+  /* ---------- STRIP ---------- */
+  .strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--dark); padding: 22px 0; }
+  .strip-inner { display: flex; align-items: center; gap: 28px; }
+  .strip-label { font-size: 11px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); white-space: nowrap; padding-right: 28px; border-right: 1px solid var(--line); }
+  .strip-track { flex: 1; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+  .strip-items { display: flex; gap: 56px; width: max-content; animation: marquee 32s linear infinite; }
+  .strip-items span { font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #6a6a6a; white-space: nowrap; }
+  @keyframes marquee { to { transform: translateX(-50%); } }
+
+  /* ---------- SOBRE ---------- */
+  #sobre { background: var(--dark); }
+  .sobre-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(48px, 8vw, 110px); align-items: center; }
+  .quote-card { position: relative; background: var(--dark2); border: 1px solid var(--line); padding: clamp(32px, 4vw, 52px); border-radius: 6px; }
+  .quote-card::before { content: ''; position: absolute; top: -1px; left: -1px; width: 72px; height: 3px; background: var(--gold); }
+  .quote-mark { font-family: var(--serif); font-size: 96px; line-height: .6; color: var(--gold); opacity: .35; height: 40px; }
+  .quote-card blockquote { font-family: var(--serif); font-style: italic; font-weight: 700; font-size: clamp(20px, 2.2vw, 25px); line-height: 1.45; color: var(--white); margin: 8px 0 32px; }
+  .author { display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 52px; height: 52px; border-radius: 50%; background: var(--gold); color: var(--black); display: grid; place-items: center; font-family: var(--serif); font-weight: 900; font-size: 20px; }
+  .author strong { display: block; font-size: 15px; font-weight: 600; }
+  .author span { font-size: 13px; color: var(--muted); }
+  .badge-float {
+    position: absolute; right: -20px; bottom: -28px; background: var(--gold); color: var(--black);
+    padding: 18px 22px; font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; line-height: 1.5; text-align: center; border-radius: 4px;
+    box-shadow: 0 20px 40px -12px rgba(0,0,0,.6);
   }
-
-  .hero-eyebrow::before {
-    content: '';
-    display: block;
-    width: 32px;
-    height: 1px;
-    background: var(--gold);
-  }
-
-  h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(48px, 7vw, 88px);
-    font-weight: 900;
-    line-height: 1.0;
-    margin-bottom: 28px;
-    color: var(--white);
-  }
-
-  h1 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  .hero-sub {
-    font-size: 17px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--gray);
-    max-width: 520px;
-    margin-bottom: 48px;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 20px;
-    align-items: center;
-    flex-wrap: wrap;
-  }
-
-  .btn-primary {
-    padding: 16px 40px;
-    background: var(--gold);
-    color: var(--black);
-    font-family: 'Sora', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s;
-    display: inline-block;
-  }
-
-  .btn-primary:hover {
-    background: var(--gold-light);
-    transform: translateY(-2px);
-  }
-
-  .btn-ghost {
-    padding: 15px 40px;
-    border: 1px solid rgba(212,160,23,0.4);
-    color: var(--white);
-    font-family: 'Sora', sans-serif;
-    font-size: 14px;
-    font-weight: 500;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    text-decoration: none;
-    transition: all 0.3s;
-    display: inline-block;
-  }
-
-  .btn-ghost:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
-
-  .hero-metrics {
-    position: absolute;
-    right: 60px;
-    bottom: 80px;
-    display: flex;
-    gap: 60px;
-    z-index: 2;
-  }
-
-  .metric {
-    text-align: right;
-  }
-
-  .metric-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    font-weight: 900;
-    color: var(--gold);
-    line-height: 1;
-    display: block;
-  }
-
-  .metric-label {
-    font-size: 11px;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-top: 6px;
-    display: block;
-  }
-
-  /*  LOGOS STRIP  */
-  .logos-strip {
-    padding: 28px 60px;
-    border-top: 1px solid var(--gray-light);
-    border-bottom: 1px solid var(--gray-light);
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    background: var(--dark);
-  }
-
-  .logos-label {
-    font-size: 11px;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gray);
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
-
-  .logos-divider {
-    width: 1px;
-    height: 24px;
-    background: var(--gray-light);
-    flex-shrink: 0;
-  }
-
-  .logos-track {
-    display: flex;
-    gap: 48px;
-    overflow: hidden;
-    flex: 1;
-    mask-image: linear-gradient(90deg, transparent, black 10%, black 90%, transparent);
-  }
-
-  .logos-items {
-    display: flex;
-    gap: 48px;
-    animation: marquee 20s linear infinite;
-    white-space: nowrap;
-  }
-
-  .logos-items span {
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: rgba(138,138,138,0.5);
-  }
-
-  @keyframes marquee {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  /*  SECTION BASE  */
-  section { padding: 120px 60px; }
-
-  .section-header {
-    margin-bottom: 72px;
-  }
-
-  .section-eyebrow {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 16px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .section-eyebrow::before {
-    content: '';
-    display: block;
-    width: 24px;
-    height: 1px;
-    background: var(--gold);
-  }
-
-  h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(36px, 4vw, 56px);
-    font-weight: 900;
-    line-height: 1.1;
-    color: var(--white);
-  }
-
-  h2 em {
-    font-style: italic;
-    color: var(--gold);
-  }
-
-  /*  SOBRE  */
-  #sobre {
-    background: var(--dark);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 100px;
-    align-items: center;
-  }
-
-  .sobre-visual {
-    position: relative;
-  }
-
-  .sobre-card {
-    background: var(--dark2);
-    border: 1px solid var(--gray-light);
-    padding: 48px;
-    position: relative;
-  }
-
-  .sobre-card::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 60px;
-    height: 3px;
-    background: var(--gold);
-  }
-
-  .sobre-card-quote {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-style: italic;
-    line-height: 1.5;
-    color: var(--white);
-    margin-bottom: 28px;
-  }
-
-  .sobre-card-author {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .author-avatar {
-    width: 48px;
-    height: 48px;
-    background: var(--gold);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--black);
-  }
-
-  .author-info strong {
-    display: block;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--white);
-  }
-
-  .author-info span {
-    font-size: 12px;
-    color: var(--gray);
-  }
-
-  .sobre-floating-badge {
-    position: absolute;
-    bottom: -24px;
-    right: -24px;
-    background: var(--gold);
-    color: var(--black);
-    padding: 20px 24px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-align: center;
-    line-height: 1.4;
-  }
-
-  .sobre-text p {
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--gray);
-    margin-bottom: 20px;
-  }
-
+  .badge-float b { display: block; font-family: var(--serif); font-size: 30px; letter-spacing: 0; line-height: 1.1; }
+  .sobre-text p { margin-top: 20px; }
   .sobre-text p strong { color: var(--white); font-weight: 600; }
-
-  .sobre-pillars {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-top: 40px;
-  }
-
-  .pillar {
-    border: 1px solid var(--gray-light);
-    padding: 20px;
-    transition: border-color 0.3s;
-  }
-
-  .pillar:hover { border-color: var(--gold); }
-
-  .pillar-icon {
-    font-size: 22px;
-    margin-bottom: 10px;
-    display: block;
-  }
-
-  .pillar strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--white);
-    margin-bottom: 4px;
-  }
-
-  .pillar span {
-    font-size: 12px;
-    color: var(--gray);
-    line-height: 1.5;
-  }
-
-  /*  SERVIÇOS  */
-  #servicos { background: var(--black); }
-
-  .services-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1px;
-    background: var(--gray-light);
-    border: 1px solid var(--gray-light);
-  }
-
-  .service-card {
-    background: var(--black);
-    padding: 52px 40px;
-    transition: background 0.4s;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .service-card::after {
-    content: '';
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    width: 0;
-    height: 2px;
-    background: var(--gold);
-    transition: width 0.4s;
-  }
-
-  .service-card:hover { background: var(--dark); }
-  .service-card:hover::after { width: 100%; }
-
-  .service-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 64px;
-    font-weight: 900;
-    color: rgba(212,160,23,0.08);
-    line-height: 1;
-    margin-bottom: -20px;
-    display: block;
-    transition: color 0.4s;
-  }
-
-  .service-card:hover .service-num { color: rgba(212,160,23,0.15); }
-
-  .service-icon {
-    width: 52px;
-    height: 52px;
-    border: 1px solid var(--gray-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 22px;
-    margin-bottom: 24px;
-    transition: border-color 0.3s, background 0.3s;
-  }
-
-  .service-card:hover .service-icon {
-    border-color: var(--gold);
-    background: var(--gold-pale);
-  }
-
-  .service-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 14px;
-  }
-
-  .service-desc {
-    font-size: 14px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--gray);
-    margin-bottom: 28px;
-  }
-
-  .service-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-  }
-
-  .tag {
-    font-size: 10px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    border: 1px solid rgba(212,160,23,0.3);
-    padding: 4px 12px;
-  }
-
-  /*  PRODUTO DESTAQUE (GiroDrive)  */
-  #produto {
-    background: var(--dark);
-    position: relative;
-    overflow: hidden;
-  }
-
-  #produto::before {
-    content: '';
-    position: absolute;
-    top: -200px;
-    right: -200px;
-    width: 600px;
-    height: 600px;
-    background: radial-gradient(circle, rgba(212,160,23,0.06) 0%, transparent 70%);
-    pointer-events: none;
-  }
-
-  .produto-inner {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: center;
-  }
-
-  .produto-mockup {
-    background: var(--dark2);
-    border: 1px solid var(--gray-light);
-    border-top: 3px solid var(--gold);
-    padding: 40px;
-    position: relative;
-  }
-
-  .mockup-topbar {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    margin-bottom: 28px;
-    padding-bottom: 16px;
-    border-bottom: 1px solid var(--gray-light);
-  }
-
-  .dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-  }
-
-  .dot-red { background: #ff5f57; }
-  .dot-yellow { background: #febc2e; }
-  .dot-green { background: #28c840; }
-
-  .mockup-title {
-    margin-left: 8px;
-    font-size: 12px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    color: var(--gray);
-    text-transform: uppercase;
-  }
-
-  .mockup-metrics {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-
-  .mockup-metric {
-    background: var(--dark3);
-    padding: 16px;
-    border: 1px solid rgba(212,160,23,0.1);
-    text-align: center;
-  }
-
-  .mockup-metric-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--gold);
-    display: block;
-  }
-
-  .mockup-metric-label {
-    font-size: 10px;
-    color: var(--gray);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 4px;
-    display: block;
-  }
-
-  .mockup-bar-section { margin-top: 4px; }
-
-  .bar-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    color: var(--gray);
-    margin-bottom: 6px;
-  }
-
-  .bar {
-    height: 6px;
-    background: var(--gray-light);
-    margin-bottom: 10px;
-    overflow: hidden;
-  }
-
-  .bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--gold), var(--gold-light));
-    animation: barGrow 1.5s ease forwards;
-  }
-
-  @keyframes barGrow {
-    from { width: 0; }
-  }
-
-  .produto-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--gold-pale);
-    border: 1px solid rgba(212,160,23,0.3);
-    padding: 8px 16px;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 24px;
-  }
-
-  .produto-desc {
-    font-size: 15px;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--gray);
-    margin-bottom: 32px;
-  }
-
-  .produto-desc strong { color: var(--white); font-weight: 600; }
-
-  .pricing-cards {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 36px;
-  }
-
-  .pricing-card {
-    border: 1px solid var(--gray-light);
-    padding: 20px 16px;
-    text-align: center;
-    transition: all 0.3s;
-    position: relative;
-  }
-
-  .pricing-card.highlight {
-    border-color: var(--gold);
-    background: var(--gold-pale);
-  }
-
-  .pricing-card.highlight::before {
-    content: 'POPULAR';
-    position: absolute;
-    top: -10px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: var(--gold);
-    color: var(--black);
-    font-size: 9px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    padding: 3px 10px;
-  }
-
-  .pricing-plan {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 8px;
-    display: block;
-  }
-
-  .pricing-value {
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--white);
-    display: block;
-  }
-
-  .pricing-value small {
-    font-family: 'Sora', sans-serif;
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--gray);
-  }
-
-  .pricing-card.highlight .pricing-value { color: var(--gold); }
-
-  /*  PROCESSO  */
-  #processo { background: var(--black); }
-
-  .processo-steps {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 0;
-    position: relative;
-  }
-
-  .processo-steps::before {
-    content: '';
-    position: absolute;
-    top: 36px;
-    left: 10%;
-    width: 80%;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    opacity: 0.3;
-  }
-
-  .step {
-    padding: 0 28px;
-    text-align: center;
-    position: relative;
-  }
-
-  .step-num {
-    width: 72px;
-    height: 72px;
-    border: 1px solid var(--gray-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin: 0 auto 28px;
-    font-family: 'Playfair Display', serif;
-    font-size: 26px;
-    font-weight: 900;
-    color: var(--gold);
-    background: var(--black);
-    position: relative;
-    z-index: 2;
-    transition: all 0.3s;
-  }
-
-  .step:hover .step-num {
-    background: var(--gold);
-    color: var(--black);
-    border-color: var(--gold);
-  }
-
-  .step-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--white);
-    margin-bottom: 12px;
-  }
-
-  .step-desc {
-    font-size: 13px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--gray);
-  }
-
-  /*  CTA FAIXA  */
-  #cta-band {
-    background: var(--gold);
-    padding: 80px 60px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 40px;
-  }
-
-  .cta-band-text h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(28px, 4vw, 48px);
-    font-weight: 900;
-    color: var(--black);
-    margin-bottom: 12px;
-  }
-
-  .cta-band-text p {
-    font-size: 16px;
-    color: rgba(0,0,0,0.6);
-    max-width: 480px;
-  }
-
-  .btn-dark {
-    padding: 18px 48px;
-    background: var(--black);
-    color: var(--gold);
-    font-family: 'Sora', sans-serif;
-    font-size: 14px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: all 0.3s;
-    display: inline-block;
-  }
-
-  .btn-dark:hover {
-    background: var(--dark2);
-    transform: translateY(-2px);
-  }
-
-  /*  DEPOIMENTOS  */
-  #depoimentos { background: var(--dark); }
-
-  .depo-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 24px;
-  }
-
-  .depo-card {
-    background: var(--black);
-    border: 1px solid var(--gray-light);
-    padding: 40px;
-    position: relative;
-    transition: border-color 0.3s;
-  }
-
-  .depo-card:hover { border-color: rgba(212,160,23,0.4); }
-
-  .depo-quote-mark {
-    font-family: 'Playfair Display', serif;
-    font-size: 80px;
-    color: var(--gold);
-    opacity: 0.2;
-    line-height: 1;
-    margin-bottom: -28px;
-  }
-
-  .depo-text {
-    font-size: 15px;
-    font-style: italic;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--white);
-    margin-bottom: 28px;
-  }
-
-  .depo-author {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .depo-avatar {
-    width: 44px;
-    height: 44px;
-    background: var(--gold-pale);
-    border: 1px solid rgba(212,160,23,0.3);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: 700;
-    color: var(--gold);
-  }
-
-  .depo-author-name {
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--white);
-    display: block;
-  }
-
-  .depo-author-role {
-    font-size: 12px;
-    color: var(--gray);
-  }
-
-  .depo-stars {
-    color: var(--gold);
-    font-size: 12px;
-    margin-top: 4px;
-    display: block;
-  }
-
-  /*  CONTATO  */
-  #contato {
-    background: var(--black);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .contato-info h2 { margin-bottom: 24px; }
-
-  .contato-info p {
-    font-size: 16px;
-    font-weight: 300;
-    line-height: 1.8;
-    color: var(--gray);
-    margin-bottom: 40px;
-  }
-
-  .contato-items {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .contato-item {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-  }
-
-  .contato-item-icon {
-    width: 44px;
-    height: 44px;
-    border: 1px solid var(--gray-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 18px;
-    flex-shrink: 0;
-  }
-
-  .contato-item strong {
-    display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--white);
-  }
-
-  .contato-item span {
-    font-size: 13px;
-    color: var(--gray);
-  }
-
-  .form-group {
-    margin-bottom: 20px;
-  }
-
-  .form-group label {
-    display: block;
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--gray);
-    margin-bottom: 8px;
-  }
-
-  .form-group input,
-  .form-group select,
-  .form-group textarea {
-    width: 100%;
-    background: var(--dark2);
-    border: 1px solid var(--gray-light);
-    color: var(--white);
-    font-family: 'Sora', sans-serif;
-    font-size: 14px;
-    padding: 14px 18px;
-    outline: none;
-    transition: border-color 0.3s;
-    -webkit-appearance: none;
-  }
-
-  .form-group input:focus,
-  .form-group select:focus,
-  .form-group textarea:focus {
-    border-color: var(--gold);
-  }
-
-  .form-group select option { background: var(--dark2); }
-
-  .form-group textarea {
-    min-height: 120px;
-    resize: vertical;
-  }
-
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  /*  FOOTER  */
-  footer {
-    background: var(--dark);
-    border-top: 1px solid var(--gray-light);
-    padding: 60px 60px 36px;
-  }
-
-  .footer-main {
-    display: grid;
-    grid-template-columns: 2fr 1fr 1fr 1fr;
-    gap: 60px;
-    margin-bottom: 48px;
-  }
-
-  .footer-brand p {
-    font-size: 14px;
-    font-weight: 300;
-    line-height: 1.7;
-    color: var(--gray);
-    margin-top: 20px;
-    max-width: 280px;
-  }
-
-  .footer-col h4 {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--gold);
-    margin-bottom: 20px;
-  }
-
-  .footer-col ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-  }
-
-  .footer-col ul li a {
-    font-size: 13px;
-    color: var(--gray);
-    text-decoration: none;
-    transition: color 0.3s;
-  }
-
-  .footer-col ul li a:hover { color: var(--white); }
-
-  .footer-bottom {
-    border-top: 1px solid var(--gray-light);
-    padding-top: 28px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-  }
-
-  .footer-bottom p {
-    font-size: 12px;
-    color: var(--gray);
-  }
-
-  .footer-bottom span { color: var(--gold); }
-
-  .social-links {
-    display: flex;
-    gap: 16px;
-  }
-
-  .social-link {
-    width: 36px;
-    height: 36px;
-    border: 1px solid var(--gray-light);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    color: var(--gray);
-    text-decoration: none;
-    transition: all 0.3s;
-  }
-
-  .social-link:hover {
-    border-color: var(--gold);
-    color: var(--gold);
-  }
-
-  /*  ANIMAÇÕES DE ENTRADA  */
-  .fade-in {
-    opacity: 0;
-    transform: translateY(30px);
-    transition: opacity 0.7s ease, transform 0.7s ease;
-  }
-
-  .fade-in.visible {
-    opacity: 1;
-    transform: translateY(0);
-  }
-
-  /*  SCROLLBAR  */
-  ::-webkit-scrollbar { width: 4px; }
-  ::-webkit-scrollbar-track { background: var(--dark); }
-  ::-webkit-scrollbar-thumb { background: var(--gold); }
-
-  /*  RESPONSIVE  */
-  @media (max-width: 1024px) {
-    nav { padding: 18px 28px; }
-    .nav-links { display: none; }
-    #hero { padding: 120px 28px 80px; }
-    .hero-metrics { right: 28px; bottom: 40px; gap: 32px; }
-    .metric-value { font-size: 28px; }
-    section { padding: 80px 28px; }
-    #sobre, #contato, .produto-inner { grid-template-columns: 1fr; gap: 48px; }
-    .services-grid { grid-template-columns: 1fr 1fr; }
-    .pricing-cards { grid-template-columns: 1fr; }
-    .processo-steps { grid-template-columns: 1fr 1fr; gap: 40px; }
-    .processo-steps::before { display: none; }
-    .depo-grid { grid-template-columns: 1fr; }
-    .footer-main { grid-template-columns: 1fr 1fr; gap: 40px; }
-    .logos-strip { padding: 20px 28px; }
-    #cta-band { flex-direction: column; text-align: center; }
-    .form-row { grid-template-columns: 1fr; }
-  }
+  .pillars { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; }
+  .pillar { border: 1px solid var(--line); border-radius: 4px; padding: 20px; transition: border-color .25s, background .25s; }
+  .pillar:hover { border-color: var(--gold-line); background: rgba(212,160,23,.03); }
+  .pillar .icon { color: var(--gold); margin-bottom: 12px; }
+  .pillar strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+  .pillar span { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ---------- SERVIÇOS ---------- */
+  .services { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+  .service { position: relative; background: var(--black); padding: 40px 32px 36px; display: flex; flex-direction: column; transition: background .3s; }
+  .service::after { content: ''; position: absolute; left: 0; bottom: 0; height: 2px; width: 0; background: var(--gold); transition: width .4s; }
+  .service:hover { background: var(--dark); }
+  .service:hover::after { width: 100%; }
+  .service-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 28px; }
+  .service-icon { width: 48px; height: 48px; border: 1px solid var(--line); border-radius: 4px; display: grid; place-items: center; color: var(--gold); transition: border-color .3s, background .3s; }
+  .service:hover .service-icon { border-color: var(--gold); background: var(--gold-pale); }
+  .service-num { font-family: var(--serif); font-size: 15px; font-weight: 700; color: #4a4a4a; }
+  .service h3 { font-size: 21px; font-weight: 700; line-height: 1.25; margin-bottom: 12px; }
+  .service p { font-size: 14px; font-weight: 300; line-height: 1.7; color: var(--text); margin-bottom: 24px; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag { font-size: 10px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); border: 1px solid var(--gold-line); padding: 4px 10px; border-radius: 20px; }
+  .service-cta { background: var(--gold); color: var(--black); justify-content: space-between; }
+  .service-cta:hover { background: var(--gold-light); }
+  .service-cta::after { display: none; }
+  .service-cta h3 { color: var(--black); font-size: 24px; }
+  .service-cta p { color: rgba(0,0,0,.68); font-weight: 400; }
+  .service-cta .btn { align-self: flex-start; }
+
+  /* ---------- DIFERENCIAIS ---------- */
+  #diferenciais { background: var(--dark); }
+  .diffs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .diff { background: var(--black); border: 1px solid var(--line); border-radius: 6px; padding: 40px 34px; transition: border-color .3s, transform .3s; }
+  .diff:hover { border-color: var(--gold-line); transform: translateY(-3px); }
+  .diff.featured { border-color: var(--gold); position: relative; }
+  .diff.featured::before { content: ''; position: absolute; top: -1px; left: -1px; right: -1px; height: 3px; background: var(--gold); border-radius: 6px 6px 0 0; }
+  .diff .icon { width: 30px; height: 30px; color: var(--gold); margin-bottom: 22px; stroke-width: 1.4; }
+  .diff h3 { font-size: 21px; font-weight: 700; margin-bottom: 12px; }
+  .diff.featured h3 { color: var(--gold); }
+  .diff p { font-size: 14.5px; font-weight: 300; color: var(--text); line-height: 1.7; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 56px; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; gap: 1px; background: var(--line); }
+  .stat { background: var(--black); padding: 36px 24px; text-align: center; }
+  .stat b { display: block; font-family: var(--serif); font-size: clamp(34px, 3.6vw, 46px); font-weight: 900; color: var(--gold); line-height: 1; }
+  .stat span { display: block; font-size: 11px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-top: 12px; }
+
+  /* ---------- PROCESSO ---------- */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 32px; position: relative; counter-reset: step; }
+  .steps::before { content: ''; position: absolute; top: 36px; left: 12%; right: 12%; height: 1px; background: linear-gradient(90deg, transparent, var(--gold), transparent); opacity: .35; }
+  .step { text-align: center; position: relative; }
+  .step-num { width: 72px; height: 72px; margin: 0 auto 26px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: var(--black); font-family: var(--serif); font-size: 24px; font-weight: 900; color: var(--gold); position: relative; z-index: 1; transition: all .3s; }
+  .step:hover .step-num { background: var(--gold); color: var(--black); border-color: var(--gold); }
+  .step h3 { font-size: 19px; font-weight: 700; margin-bottom: 10px; }
+  .step p { font-size: 14px; font-weight: 300; color: var(--text); line-height: 1.7; max-width: 260px; margin: 0 auto; }
+
+  /* ---------- CTA BAND ---------- */
+  .cta-band { background: var(--gold); color: var(--black); padding: clamp(56px, 7vw, 84px) 0; position: relative; overflow: hidden; }
+  .cta-band::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(0,0,0,.035) 0 2px, transparent 2px 14px); }
+  .cta-inner { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 40px; }
+  .cta-band h2 { color: var(--black); font-size: clamp(28px, 3.6vw, 44px); margin-bottom: 10px; }
+  .cta-band p { color: rgba(0,0,0,.68); font-size: 16px; max-width: 520px; }
+
+  /* ---------- FAQ ---------- */
+  #faq { background: var(--black); }
+  .faq-grid { display: grid; grid-template-columns: .8fr 1.2fr; gap: clamp(40px, 7vw, 100px); align-items: start; }
+  .faq-list { border-top: 1px solid var(--line); }
+  .faq-list details { border-bottom: 1px solid var(--line); }
+  .faq-list summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 24px 0; font-size: 16.5px; font-weight: 500; color: var(--white); transition: color .2s; }
+  .faq-list summary::-webkit-details-marker { display: none; }
+  .faq-list summary:hover { color: var(--gold); }
+  .faq-list summary .icon { color: var(--gold); transition: transform .3s; width: 20px; height: 20px; }
+  .faq-list details[open] summary .icon { transform: rotate(45deg); }
+  .faq-list details p { padding: 0 40px 26px 0; font-size: 15px; font-weight: 300; color: var(--text); line-height: 1.75; }
+
+  /* ---------- CONTATO ---------- */
+  #contato { background: var(--dark); }
+  .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(48px, 7vw, 96px); align-items: start; }
+  .contact-items { display: grid; gap: 14px; margin-top: 40px; }
+  .contact-item { display: flex; align-items: center; gap: 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 6px; text-decoration: none; transition: border-color .25s, background .25s; }
+  a.contact-item:hover { border-color: var(--gold-line); background: rgba(212,160,23,.04); }
+  .contact-icon { width: 44px; height: 44px; border-radius: 50%; background: var(--gold-pale); color: var(--gold); display: grid; place-items: center; flex-shrink: 0; }
+  .contact-icon .icon { width: 20px; height: 20px; }
+  .contact-item strong { display: block; font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .contact-item span { font-size: 15px; color: var(--white); overflow-wrap: anywhere; }
+
+  .form { background: var(--black); border: 1px solid var(--line); border-radius: 8px; padding: clamp(24px, 4vw, 44px); }
+  .form h3 { font-size: 24px; font-weight: 700; margin-bottom: 6px; }
+  .form > p { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--text); margin-bottom: 8px; }
+  .field label i { font-style: normal; color: var(--gold); }
+  .field input, .field select, .field textarea {
+    width: 100%; background: var(--dark2); border: 1px solid var(--line); border-radius: 4px;
+    color: var(--white); font-family: var(--sans); font-size: 15px; padding: 14px 16px; outline: none;
+    transition: border-color .2s, box-shadow .2s; -webkit-appearance: none; appearance: none;
+  }
+  .field input::placeholder, .field textarea::placeholder { color: #5a5a5a; }
+  .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(212,160,23,.12); }
+  .field select { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23D4A017' stroke-width='1.6'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+  .field select option { background: var(--dark2); }
+  .field textarea { min-height: 120px; resize: vertical; }
+  .field.invalid input { border-color: #e5484d; }
+  .field-error { display: none; font-size: 12px; color: #ff8a8d; margin-top: 6px; }
+  .field.invalid .field-error { display: block; }
+  .form .btn { width: 100%; padding: 17px; font-size: 15px; }
+  .form-note { display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12.5px; color: var(--muted); margin-top: 14px; text-align: center; }
+  .form-note .icon { width: 15px; height: 15px; }
+
+  /* ---------- FOOTER ---------- */
+  footer { background: var(--black); border-top: 1px solid var(--line); padding: 72px 0 32px; }
+  .footer-main { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 48px; margin-bottom: 56px; }
+  .footer-brand p { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.7; margin-top: 22px; max-width: 300px; }
+  .footer-col h4 { font-family: var(--sans); font-size: 11px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; }
+  .footer-col ul { list-style: none; display: grid; gap: 11px; }
+  .footer-col a, .footer-col li { font-size: 14px; color: var(--muted); text-decoration: none; transition: color .2s; }
+  .footer-col a:hover { color: var(--white); }
+  .footer-bottom { border-top: 1px solid var(--line); padding-top: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .footer-bottom p { font-size: 12.5px; color: #6a6a6a; }
+  .socials { display: flex; gap: 10px; }
+  .social { width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; display: grid; place-items: center; color: var(--muted); transition: all .25s; }
+  .social:hover { border-color: var(--gold); color: var(--gold); }
+  .social .icon { width: 18px; height: 18px; }
+
+  /* ---------- WHATSAPP FLOAT ---------- */
+  .wa-float {
+    position: fixed; right: 20px; bottom: 20px; z-index: 90;
+    width: 58px; height: 58px; border-radius: 50%; background: #25D366; color: #fff;
+    display: grid; place-items: center; box-shadow: 0 10px 30px -6px rgba(0,0,0,.6);
+    transition: transform .25s; text-decoration: none;
+  }
+  .wa-float:hover { transform: scale(1.07); }
+  .wa-float svg { width: 30px; height: 30px; fill: currentColor; }
+
+  /* ---------- REVEAL ---------- */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s ease, transform .7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  .no-js .reveal { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+    .reveal { opacity: 1; transform: none; }
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width: 1100px) {
+    .hero h1 { font-size: clamp(34px, 10.4vw, 72px); }
+    .services { grid-template-columns: repeat(2, 1fr); }
+    .hero-grid { grid-template-columns: minmax(0,1fr); gap: 56px; }
+    .hero .mock { max-width: 560px; }
+  }
+  @media (max-width: 960px) {
+    .nav-links, .nav-actions .btn { display: none; }
+    .menu-btn { display: inline-flex; }
+    .nav.open { background: var(--black); }
+    .nav.open .nav-links {
+      display: flex; flex-direction: column; gap: 0; position: absolute; top: 76px; left: 0; right: 0;
+      background: var(--black); border-bottom: 1px solid var(--line); padding: 8px var(--gutter) 24px; box-shadow: 0 30px 60px rgba(0,0,0,.7);
+    }
+    .nav.open .nav-links a { display: block; padding: 16px 0; font-size: 16px; border-bottom: 1px solid var(--line); }
+    .nav.open .nav-links li.mobile-cta { display: block; padding-top: 18px; }
+    .nav.open .nav-links li.mobile-cta a { border: none; padding: 15px; text-align: center; color: var(--black); }
+    .sobre-grid, .contact-grid, .faq-grid { grid-template-columns: minmax(0,1fr); }
+    .diffs { grid-template-columns: 1fr; }
+    .stats { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .steps { grid-template-columns: repeat(2, 1fr); gap: 48px 24px; }
+    .steps::before { display: none; }
+    .cta-inner { flex-direction: column; align-items: flex-start; }
+    .footer-main { grid-template-columns: 1fr 1fr; }
+    .badge-float { right: 16px; }
+  }
+  @media (max-width: 600px) {
+    .services { grid-template-columns: 1fr; }
+    .pillars { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; gap: 0; }
+    .steps { grid-template-columns: 1fr; }
+    .footer-main { grid-template-columns: 1fr; gap: 36px; }
+    .strip-label { display: none; }
+    .stat { padding: 28px 12px; }
+    .hero { padding-top: 116px; }
+    .hero-actions .btn { flex: 1 1 100%; }
+    .mock { padding: 18px; }
+    .mock-kpi strong { font-size: 16px; }
+    .mock-kpi { padding: 12px 10px; }
+    .service { padding: 32px 24px; }
+    .badge-float { position: static; display: inline-block; margin-top: 16px; }
+    .badge-float b { display: inline; font-size: 18px; margin: 0 6px; }
+    .wa-float { width: 54px; height: 54px; right: 16px; bottom: 16px; }
+  }
+  .nav-links li.mobile-cta { display: none; }
 </style>
 </head>
-<body>
+<body class="no-js">
+
+<!-- SVG sprite -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><path d="M10 6.5h4a3 3 0 0 1 3 3V14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a7 7 0 0 1 14 0v1"/><path d="M16 3.5a4 4 0 0 1 0 9"/><path d="M22 21v-1a7 7 0 0 0-4-6.3"/></symbol>
+    <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+    <symbol id="i-id" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="11" r="2"/><path d="M6 16a3 3 0 0 1 6 0"/><path d="M14.5 10H18M14.5 13.5H18"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H17a3.5 3.5 0 0 0 0-7H7a3.5 3.5 0 0 1 0-7h8.5"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24"><path d="M11 17l2 2a1.4 1.4 0 0 0 2-2"/><path d="M14 14l2.5 2.5a1.4 1.4 0 0 0 2-2l-3.9-3.9a3 3 0 0 0-4.2 0l-.9.9a1.4 1.4 0 0 1-2-2l2.8-2.8a5 5 0 0 1 6.1-.7l.5.3a3 3 0 0 0 2.1.4L21 6"/><path d="M21 3l1 10h-2"/><path d="M3 3L2 13l6.5 6.5a1.4 1.4 0 0 0 2-2"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 7l-10 6L2 7"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  </defs>
+</svg>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <!-- NAV -->
-<nav>
-  <a href="#" class="nav-logo" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;text-decoration:none;">
-    <div style="display:flex;align-items:baseline;line-height:1;">
-      <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f5f3ef;line-height:1;">P</span>
-      <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#D4A017;line-height:1;">2</span>
-      <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f5f3ef;line-height:1;margin-left:5px;letter-spacing:2px;">LOG</span>
-    </div>
-    <div style="height:1.5px;width:100%;background:linear-gradient(90deg,#D4A017,rgba(212,160,23,0.2));margin-top:2px;"></div>
-    <div style="font-family:'Sora',sans-serif;font-size:7px;color:#555;letter-spacing:0.15em;text-transform:uppercase;margin-top:2px;">Soluções em Logística</div>
-  </a>
-  <ul class="nav-links">
-    <li><a href="#sobre">Sobre</a></li>
-    <li><a href="#servicos">Serviços</a></li>
-    <li><a href="#processo">Como funciona</a></li>
-    <li><a href="#contato">Contato</a></li>
-  </ul>
-  <a href="#contato" class="nav-cta">Entre em contato</a>
-</nav>
-
-<!-- HERO -->
-<section id="hero">
-  <div class="hero-bg-lines"></div>
-  <div class="hero-bg-glow"></div>
-
-  <div class="hero-content">
-    <div class="hero-eyebrow">Consultoria Especializada em Logística</div>
-    <h1>
-      Gestão que<br>
-      <em>transforma</em><br>
-      transportadoras.
-    </h1>
-    <p class="hero-sub">
-      Diagnóstico, processos, tecnologia e dashboards para transportadoras que querem crescer com controle e eficiência operacional real.
-    </p>
-    <div class="hero-actions">
-      <a href="#servicos" class="btn-primary">Ver soluções →</a>
-      <a href="#contato" class="btn-ghost">Fale conosco →</a>
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a href="#topo" class="logo" aria-label="P2 LOG Soluções — início">
+      <span class="logo-word">P<b>2</b><span>LOG</span></span>
+      <span class="logo-rule"></span>
+      <span class="logo-tag">Soluções em Logística</span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#sobre">Sobre</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#diferenciais">Diferenciais</a></li>
+        <li><a href="#processo">Como funciona</a></li>
+        <li><a href="#faq">Dúvidas</a></li>
+        <li class="mobile-cta"><a href="#contato" class="btn btn-gold">Agendar conversa</a></li>
+      </ul>
+    </nav>
+    <div class="nav-actions">
+      <a href="#contato" class="btn btn-gold btn-sm">Agendar conversa</a>
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav-links">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
     </div>
   </div>
+</header>
 
+<main id="conteudo">
+
+<!-- HERO -->
+<section class="hero" id="topo">
+  <div class="container hero-grid">
+    <div>
+      <div class="eyebrow reveal">Consultoria especializada em transportadoras</div>
+      <h1 class="reveal">Gestão que <em>transforma</em> transportadoras.</h1>
+      <p class="lead reveal">Diagnóstico, processos, tecnologia e indicadores para transportadoras que querem crescer com controle e eficiência operacional de verdade.</p>
+      <div class="hero-actions reveal">
+        <a href="#contato" class="btn btn-gold">Agendar uma conversa <svg class="icon"><use href="#i-arrow"/></svg></a>
+        <a href="#servicos" class="btn btn-outline">Conhecer as soluções</a>
+      </div>
+      <ul class="hero-trust reveal">
+        <li><svg class="icon"><use href="#i-check"/></svg>Experiência de dentro da operação</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Entregas em dias, não meses</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Atendimento em todo o Brasil</li>
+      </ul>
+    </div>
+
+    <div class="mock reveal" aria-hidden="true">
+      <div class="mock-top">
+        <span class="mock-title">Painel de indicadores</span>
+        <span class="mock-pill">Mensal</span>
+      </div>
+      <div class="mock-kpis">
+        <div class="mock-kpi"><small>Margem</small><strong>18,4%</strong><em>▲ 3,1 p.p.</em></div>
+        <div class="mock-kpi"><small>Custo/km</small><strong>R$ 4,72</strong><em>▼ 6%</em></div>
+        <div class="mock-kpi"><small>Ociosidade</small><strong>9%</strong><em>▼ 4 p.p.</em></div>
+      </div>
+      <div class="mock-chart">
+        <span style="height:38%;animation-delay:.05s"></span><span style="height:46%;animation-delay:.1s"></span><span style="height:42%;animation-delay:.15s"></span><span style="height:55%;animation-delay:.2s"></span><span style="height:61%;animation-delay:.25s"></span><span style="height:58%;animation-delay:.3s"></span><span style="height:72%;animation-delay:.35s"></span><span style="height:80%;animation-delay:.4s"></span><span style="height:88%;animation-delay:.45s"></span>
+      </div>
+      <div class="mock-months"><span>Jan</span><span>Fev</span><span>Mar</span><span>Abr</span><span>Mai</span><span>Jun</span><span>Jul</span><span>Ago</span><span>Set</span></div>
+      <div class="mock-rows">
+        <div class="mock-row"><span>Documentação de motoristas em dia</span><b>94%</b><div class="mock-bar"><i style="width:94%"></i></div></div>
+        <div class="mock-row"><span>Viagens com frete acima da referência</span><b>76%</b><div class="mock-bar"><i style="width:76%"></i></div></div>
+      </div>
+      <div class="mock-note">Exemplo ilustrativo de painel</div>
+    </div>
   </div>
 </section>
 
-<!-- LOGOS -->
-<div class="logos-strip">
-  <span class="logos-label">Integração com</span>
-  <div class="logos-divider"></div>
-  <div class="logos-track">
-    <div class="logos-items">
-      <span>ATUA · NStech</span>
-      <span>Fretebras</span>
-      <span>ANTT</span>
-      <span>SEFAZ</span>
-      <span>OnRota</span>
-      <span>Z-API WhatsApp</span>
-      <span>Microsoft Excel</span>
-      <span>Google Sheets</span>
-      <span>ATUA · NStech</span>
-      <span>Fretebras</span>
-      <span>ANTT</span>
-      <span>SEFAZ</span>
-      <span>OnRota</span>
-      <span>Z-API WhatsApp</span>
-      <span>Microsoft Excel</span>
-      <span>Google Sheets</span>
+<!-- STRIP -->
+<div class="strip">
+  <div class="container strip-inner">
+    <span class="strip-label">Experiência com</span>
+    <div class="strip-track">
+      <div class="strip-items">
+        <span>ATUA · NStech</span><span>Fretebras</span><span>ANTT</span><span>SEFAZ</span><span>OnRota</span><span>Z-API WhatsApp</span><span>Microsoft Excel</span><span>Google Sheets</span>
+        <span aria-hidden="true">ATUA · NStech</span><span aria-hidden="true">Fretebras</span><span aria-hidden="true">ANTT</span><span aria-hidden="true">SEFAZ</span><span aria-hidden="true">OnRota</span><span aria-hidden="true">Z-API WhatsApp</span><span aria-hidden="true">Microsoft Excel</span><span aria-hidden="true">Google Sheets</span>
+      </div>
     </div>
   </div>
 </div>
 
 <!-- SOBRE -->
 <section id="sobre">
-  <div class="sobre-visual fade-in">
-    <div class="sobre-card">
-      <div class="sobre-card-quote">
-        "O problema da maioria das transportadoras não é falta de carga — é falta de gestão. Com os dados certos, os resultados aparecem."
-      </div>
-      <div class="sobre-card-author">
-        <div class="author-avatar">P</div>
-        <div class="author-info">
-          <strong>Pablo Praun</strong>
-          <span>Fundador · P2 LOG Soluções</span>
-        </div>
-      </div>
+  <div class="container sobre-grid">
+    <div class="reveal" style="position:relative">
+      <figure class="quote-card">
+        <div class="quote-mark" aria-hidden="true">“</div>
+        <blockquote>O problema da maioria das transportadoras não é falta de carga — é falta de gestão. Com os dados certos, os resultados aparecem.</blockquote>
+        <figcaption class="author">
+          <div class="avatar" aria-hidden="true">P</div>
+          <div><strong>Pablo Praun</strong><span>Fundador · P2 LOG Soluções</span></div>
+        </figcaption>
+      </figure>
+      <div class="badge-float">Fundada em<b>2025</b>Rio Verde · GO</div>
     </div>
-    <div class="sobre-floating-badge">
-      Fundado em<br>2025<br>Rio Verde · GO
-    </div>
-  </div>
 
-  <div class="sobre-text fade-in">
-    <div class="section-eyebrow">Sobre a P2 LOG</div>
-    <h2>Especialistas no <em>DNA</em> da transportadora.</h2>
+    <div class="sobre-text reveal">
+      <div class="eyebrow">Sobre a P2 LOG</div>
+      <h2>Especialistas no <em>DNA</em> da transportadora.</h2>
+      <p class="lead">A P2 LOG Soluções nasceu da experiência prática dentro das operações. <strong>Pablo Praun</strong>, fundador e Gerente Administrativo com trajetória em uma das maiores transportadoras do Centro-Oeste, criou uma empresa focada exclusivamente em resolver os problemas reais do setor.</p>
+      <p class="lead">Combinamos <strong>consultoria administrativa</strong>, criação de <strong>dashboards e indicadores</strong> e desenvolvimento de <strong>produtos próprios</strong> para transportadoras de médio porte que precisam de controle — sem burocracia.</p>
 
-    <p style="margin-top:28px">
-      A P2 LOG Soluções nasceu da experiência prática dentro das operações. <strong>Pablo Praun</strong>, fundador e Gerente Administrativo com trajetória em uma das maiores transportadoras do Centro-Oeste, criou uma empresa focada exclusivamente em resolver os problemas reais do setor.
-    </p>
-    <p>
-      Combinamos <strong>consultoria administrativa</strong>, criação de <strong>dashboards e indicadores</strong>, e desenvolvimento de <strong>produtos próprios</strong> para transportadoras de médio porte que precisam de controle, sem burocracia.
-    </p>
-
-    <div class="sobre-pillars">
-      <div class="pillar">
-        <span class="pillar-icon"></span>
-        <strong>Inteligência de Dados</strong>
-        <span>Dashboards que mostram o que realmente importa</span>
-      </div>
-      <div class="pillar">
-        <span class="pillar-icon"></span>
-        <strong>Processos Operacionais</strong>
-        <span>Mapeamento e otimização de fluxos</span>
-      </div>
-      <div class="pillar">
-        <span class="pillar-icon"></span>
-        <strong>Gestão de Motoristas</strong>
-        <span>Plataformas de controle e onboarding</span>
-      </div>
-      <div class="pillar">
-        <span class="pillar-icon"></span>
-        <strong>Mentoria Executiva</strong>
-        <span>Para gestores que querem evoluir</span>
+      <div class="pillars">
+        <div class="pillar"><svg class="icon"><use href="#i-chart"/></svg><strong>Inteligência de dados</strong><span>Dashboards que mostram o que realmente importa</span></div>
+        <div class="pillar"><svg class="icon"><use href="#i-flow"/></svg><strong>Processos operacionais</strong><span>Mapeamento e otimização de fluxos</span></div>
+        <div class="pillar"><svg class="icon"><use href="#i-users"/></svg><strong>Gestão de motoristas</strong><span>Plataformas de controle e onboarding</span></div>
+        <div class="pillar"><svg class="icon"><use href="#i-compass"/></svg><strong>Mentoria executiva</strong><span>Para gestores que querem evoluir</span></div>
       </div>
     </div>
   </div>
@@ -1348,348 +567,366 @@
 
 <!-- SERVIÇOS -->
 <section id="servicos">
-  <div class="section-header fade-in">
-    <div class="section-eyebrow">O que entregamos</div>
-    <h2>Soluções <em>completas</em> para quem move o Brasil.</h2>
-  </div>
-
-  <div class="services-grid">
-    <div class="service-card fade-in">
-      <span class="service-num">01</span>
-      <div class="service-title">Mentoria para Gestores</div>
-      <p class="service-desc">Acompanhamento individual para gerentes, diretores e sócios de transportadoras. Desenvolvemos visão estratégica, tomada de decisão baseada em dados e liderança operacional de alta performance.</p>
-      <div class="service-tags">
-        <span class="tag">1:1</span>
-        <span class="tag">Estratégia</span>
-        <span class="tag">Liderança</span>
-        <span class="tag">Resultados</span>
-      </div>
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">O que entregamos</div>
+      <h2>Soluções <em>completas</em> para quem move o Brasil.</h2>
+      <p class="lead">Serviços pensados para a rotina da transportadora — do cadastro do motorista à decisão estratégica da diretoria.</p>
     </div>
 
+    <div class="services">
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-compass"/></svg></div><span class="service-num">01</span></div>
+        <h3>Mentoria para Gestores</h3>
+        <p>Acompanhamento individual para gerentes, diretores e sócios de transportadoras. Visão estratégica, decisões baseadas em dados e liderança operacional de alta performance.</p>
+        <div class="tags"><span class="tag">1:1</span><span class="tag">Estratégia</span><span class="tag">Liderança</span></div>
+      </article>
 
-    <div class="service-card fade-in">
-      <span class="service-num">02</span>
-      <div class="service-title">Cadastro Rápido de Motoristas</div>
-      <p class="service-desc">Fluxo otimizado de cadastro que reduz o tempo de admissão de horas para minutos. Coleta de dados, documentação e validação de CNH e RNTRC integrados em um único processo digital.</p>
-      <div class="service-tags">
-        <span class="tag">Biometria</span>
-        <span class="tag">CNH</span>
-        <span class="tag">RNTRC</span>
-        <span class="tag">Validação</span>
-      </div>
-    </div>
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-id"/></svg></div><span class="service-num">02</span></div>
+        <h3>Cadastro Rápido de Motoristas</h3>
+        <p>Fluxo otimizado que reduz o tempo de admissão de horas para minutos. Coleta de dados, documentação e validação de CNH e RNTRC em um único processo digital.</p>
+        <div class="tags"><span class="tag">CNH</span><span class="tag">RNTRC</span><span class="tag">Validação</span></div>
+      </article>
 
-    <div class="service-card fade-in">
-      <span class="service-num">03</span>
-      <div class="service-title">Gerenciadora de Riscos</div>
-      <p class="service-desc">Análise e controle de risco operacional para sua frota: monitoramento de ocorrências, histórico de motoristas, alertas de vencimento de documentos e score de confiabilidade por perfil.</p>
-      <div class="service-tags">
-        <span class="tag">Score</span>
-        <span class="tag">Ocorrências</span>
-        <span class="tag">Compliance</span>
-        <span class="tag">ANTT</span>
-      </div>
-    </div>
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-shield"/></svg></div><span class="service-num">03</span></div>
+        <h3>Gerenciadora de Riscos</h3>
+        <p>Controle de risco operacional da frota: monitoramento de ocorrências, histórico de motoristas, alertas de vencimento de documentos e score de confiabilidade.</p>
+        <div class="tags"><span class="tag">Score</span><span class="tag">Compliance</span><span class="tag">ANTT</span></div>
+      </article>
 
-    <div class="service-card fade-in">
-      <span class="service-num">04</span>
-      <div class="service-title">Consulta de Motoristas</div>
-      <p class="service-desc">Serviço de pesquisa e validação de histórico de motoristas para transportadoras. Antes de contratar, consulte reputação, ocorrências anteriores e conformidade documental.</p>
-      <div class="service-tags">
-        <span class="tag">Background Check</span>
-        <span class="tag">Histórico</span>
-        <span class="tag">Due Diligence</span>
-      </div>
-    </div>
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-search"/></svg></div><span class="service-num">04</span></div>
+        <h3>Consulta de Motoristas</h3>
+        <p>Pesquisa e validação de histórico antes de contratar: reputação, ocorrências anteriores e conformidade documental para decidir com segurança.</p>
+        <div class="tags"><span class="tag">Background check</span><span class="tag">Histórico</span></div>
+      </article>
 
-    <div class="service-card fade-in">
-      <span class="service-num">05</span>
-      <div class="service-title">Base de Referências de Viagens</div>
-      <p class="service-desc">Banco de dados com referências de rotas, fretes praticados, pontos de parada, postos e informações estratégicas para precificação e planejamento operacional de viagens.</p>
-      <div class="service-tags">
-        <span class="tag">Rotas</span>
-        <span class="tag">Precificação</span>
-        <span class="tag">Inteligência</span>
-        <span class="tag">Fretebras</span>
-      </div>
-    </div>
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-route"/></svg></div><span class="service-num">05</span></div>
+        <h3>Base de Referências de Viagens</h3>
+        <p>Referências de rotas, fretes praticados, pontos de parada e postos — informação estratégica para precificar e planejar viagens com segurança.</p>
+        <div class="tags"><span class="tag">Rotas</span><span class="tag">Precificação</span><span class="tag">Fretebras</span></div>
+      </article>
 
-    <div class="service-card fade-in">
-      <span class="service-num">06</span>
-      <div class="service-title">Planilhas de Gestão</div>
-      <p class="service-desc">Ferramentas prontas e personalizadas para gestão de frota e controle de caixa: modelos em Excel com fórmulas, dashboards visuais, DRE simplificado e controle de manutenção preventiva.</p>
-      <div class="service-tags">
-        <span class="tag">Gestão de Frota</span>
-        <span class="tag">Fluxo de Caixa</span>
-        <span class="tag">Excel</span>
-        <span class="tag">Dashboard</span>
-      </div>
-    </div>
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-sheet"/></svg></div><span class="service-num">06</span></div>
+        <h3>Planilhas de Gestão</h3>
+        <p>Ferramentas prontas e personalizadas para frota e caixa: modelos com fórmulas, dashboards visuais, DRE simplificado e controle de manutenção preventiva.</p>
+        <div class="tags"><span class="tag">Frota</span><span class="tag">Fluxo de caixa</span><span class="tag">DRE</span></div>
+      </article>
 
-    <div class="service-card fade-in">
-      <span class="service-num">07</span>
-      <div class="service-title">Especialização no Sistema ATUA</div>
-      <p class="service-desc">Treinamento, implantação e suporte para equipes que utilizam o sistema ATUA da NStech. Extraia o máximo do ERP: relatórios, integrações, rotinas fiscais e CT-e de forma eficiente.</p>
-      <div class="service-tags">
-        <span class="tag">NStech</span>
-        <span class="tag">ATUA</span>
-        <span class="tag">CT-e</span>
-        <span class="tag">Treinamento</span>
-      </div>
+      <article class="service reveal">
+        <div class="service-head"><div class="service-icon"><svg class="icon"><use href="#i-cpu"/></svg></div><span class="service-num">07</span></div>
+        <h3>Especialização no Sistema ATUA</h3>
+        <p>Treinamento, implantação e suporte para equipes que usam o ATUA da NStech. Relatórios, integrações, rotinas fiscais e CT-e com eficiência.</p>
+        <div class="tags"><span class="tag">NStech</span><span class="tag">CT-e</span><span class="tag">Treinamento</span></div>
+      </article>
+
+      <article class="service service-cta reveal">
+        <div>
+          <h3>Precisa de algo sob medida?</h3>
+          <p>Conte o desafio da sua operação. Montamos a solução certa a partir de uma conversa sem compromisso.</p>
+        </div>
+        <a href="#contato" class="btn btn-dark">Falar com a P2 LOG <svg class="icon"><use href="#i-arrow"/></svg></a>
+      </article>
     </div>
   </div>
 </section>
 
 <!-- DIFERENCIAIS -->
-<section id="produto" style="background:var(--dark);">
-  <div class="section-header fade-in" style="text-align:center;margin-bottom:60px">
-    <div class="section-eyebrow" style="justify-content:center">Por que a P2 LOG</div>
-    <h2>Experiência de dentro.<br><em>Visão de fora.</em></h2>
-    <p style="color:var(--gray);font-size:16px;max-width:560px;margin:20px auto 0;font-weight:300;line-height:1.7">Nosso fundador construiu sua trajetória dentro de uma das maiores transportadoras do Centro-Oeste — e sabe exatamente onde as operações travam.</p>
-  </div>
-
-  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:1100px;margin:0 auto">
-
-    <div class="fade-in" style="background:var(--black);border:1px solid var(--gray-light);padding:44px 36px;transition:border-color 0.3s" onmouseover="this.style.borderColor='rgba(212,160,23,0.5)'" onmouseout="this.style.borderColor='var(--gray-light)'">
-      <div style="font-size:36px;margin-bottom:20px"></div>
-      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:12px">Especialização setorial</div>
-      <p style="font-size:14px;color:var(--gray);line-height:1.7;font-weight:300">Não somos consultoria genérica. Cada solução foi desenvolvida especificamente para o contexto das transportadoras brasileiras — do ATUA ao CT-e.</p>
+<section id="diferenciais">
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Por que a P2 LOG</div>
+      <h2>Experiência de dentro.<br><em>Visão de fora.</em></h2>
+      <p class="lead">Nosso fundador construiu sua trajetória dentro de uma das maiores transportadoras do Centro-Oeste — e sabe exatamente onde as operações travam.</p>
     </div>
 
-    <div class="fade-in" style="background:var(--black);border:1px solid var(--gold);padding:44px 36px;position:relative">
-      <div style="position:absolute;top:-1px;left:0;right:0;height:3px;background:var(--gold)"></div>
-      <div style="font-size:36px;margin-bottom:20px"></div>
-      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--gold);margin-bottom:12px">Entrega rápida e prática</div>
-      <p style="font-size:14px;color:var(--gray);line-height:1.7;font-weight:300">Sem meses de diagnóstico sem resultado. Entregamos ferramentas funcionando em dias — planilhas, plataformas e processos prontos para usar.</p>
+    <div class="diffs">
+      <div class="diff reveal">
+        <svg class="icon"><use href="#i-target"/></svg>
+        <h3>Especialização setorial</h3>
+        <p>Não somos consultoria genérica. Cada solução foi desenvolvida para o contexto das transportadoras brasileiras — do ATUA ao CT-e.</p>
+      </div>
+      <div class="diff featured reveal">
+        <svg class="icon"><use href="#i-zap"/></svg>
+        <h3>Entrega rápida e prática</h3>
+        <p>Sem meses de diagnóstico sem resultado. Entregamos ferramentas funcionando em dias — planilhas, plataformas e processos prontos para usar.</p>
+      </div>
+      <div class="diff reveal">
+        <svg class="icon"><use href="#i-hand"/></svg>
+        <h3>Parceria de longo prazo</h3>
+        <p>Não desaparecemos após a entrega. Acompanhamos os indicadores, ajustamos as ferramentas e evoluímos junto com o seu negócio.</p>
+      </div>
     </div>
 
-    <div class="fade-in" style="background:var(--black);border:1px solid var(--gray-light);padding:44px 36px;transition:border-color 0.3s" onmouseover="this.style.borderColor='rgba(212,160,23,0.5)'" onmouseout="this.style.borderColor='var(--gray-light)'">
-      <div style="font-size:36px;margin-bottom:20px"></div>
-      <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--white);margin-bottom:12px">Parceria de longo prazo</div>
-      <p style="font-size:14px;color:var(--gray);line-height:1.7;font-weight:300">Não desaparecemos após a entrega. Acompanhamos os indicadores, ajustamos as ferramentas e evoluímos junto com o seu negócio.</p>
-    </div>
-
-  </div>
-
-  <!-- Números -->
-  <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--gray-light);border:1px solid var(--gray-light);margin-top:60px">
-    <div class="fade-in" style="background:var(--black);padding:40px;text-align:center">
-      <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--gold);line-height:1">3+</div>
-      <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-top:8px">Anos de Experiência</div>
-    </div>
-    <div class="fade-in" style="background:var(--black);padding:40px;text-align:center">
-      <div style="font-family:'Playfair Display',serif;font-size:48px;font-weight:900;color:var(--gold);line-height:1">Nacional</div>
-      <div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--gray);margin-top:8px">Atuação em todo território nacional</div>
+    <div class="stats reveal">
+      <div class="stat"><b>3+</b><span>Anos de experiência no setor</span></div>
+      <div class="stat"><b>7</b><span>Soluções especializadas</span></div>
+      <div class="stat"><b>30 dias</b><span>Para os primeiros resultados</span></div>
+      <div class="stat"><b>Brasil</b><span>Atendimento nacional</span></div>
     </div>
   </div>
 </section>
 
 <!-- PROCESSO -->
 <section id="processo">
-  <div class="section-header fade-in" style="text-align:center">
-    <div class="section-eyebrow" style="justify-content:center">Como trabalhamos</div>
-    <h2>Do diagnóstico à <em>transformação.</em></h2>
-  </div>
-
-  <div class="processo-steps">
-    <div class="step fade-in">
-      <div class="step-num">01</div>
-      <div class="step-title">Diagnóstico</div>
-      <p class="step-desc">Mapeamos todos os processos, dados e gargalos da operação. Sem julgamentos — apenas fatos.</p>
+  <div class="container">
+    <div class="section-head center reveal">
+      <div class="eyebrow">Como trabalhamos</div>
+      <h2>Do diagnóstico à <em>transformação.</em></h2>
     </div>
-    <div class="step fade-in">
-      <div class="step-num">02</div>
-      <div class="step-title">Plano de Ação</div>
-      <p class="step-desc">Entregamos um roadmap priorizado com quick wins (30 dias) e melhorias estruturais (90-180 dias).</p>
-    </div>
-    <div class="step fade-in">
-      <div class="step-num">03</div>
-      <div class="step-title">Implementação</div>
-      <p class="step-desc">Executamos junto ao seu time — dashboards, processos, ferramentas e treinamentos incluídos.</p>
-    </div>
-    <div class="step fade-in">
-      <div class="step-num">04</div>
-      <div class="step-title">Acompanhamento</div>
-      <p class="step-desc">Monitoramos indicadores e ajustamos a rota. Resultado sustentável, não pontual.</p>
-    </div>
+    <ol class="steps" style="list-style:none">
+      <li class="step reveal"><div class="step-num">01</div><h3>Diagnóstico</h3><p>Mapeamos processos, dados e gargalos da operação. Sem julgamentos — apenas fatos.</p></li>
+      <li class="step reveal"><div class="step-num">02</div><h3>Plano de ação</h3><p>Roadmap priorizado com ganhos rápidos (30 dias) e melhorias estruturais (90 a 180 dias).</p></li>
+      <li class="step reveal"><div class="step-num">03</div><h3>Implementação</h3><p>Executamos junto ao seu time — dashboards, processos, ferramentas e treinamentos incluídos.</p></li>
+      <li class="step reveal"><div class="step-num">04</div><h3>Acompanhamento</h3><p>Monitoramos indicadores e ajustamos a rota. Resultado sustentável, não pontual.</p></li>
+    </ol>
   </div>
 </section>
 
 <!-- CTA BAND -->
-<div id="cta-band">
-  <div class="cta-band-text">
-    <h2>Pronto para crescer com controle?</h2>
-    <p>Entre em contato agora e descubra como a P2 LOG pode transformar a gestão da sua transportadora.</p>
+<div class="cta-band">
+  <div class="container cta-inner">
+    <div>
+      <h2>Pronto para crescer com controle?</h2>
+      <p>Agende uma conversa e descubra como a P2 LOG pode transformar a gestão da sua transportadora.</p>
+    </div>
+    <a href="#contato" class="btn btn-dark">Agendar conversa <svg class="icon"><use href="#i-arrow"/></svg></a>
   </div>
-  <a href="#contato" class="btn-dark">Fale conosco →</a>
 </div>
 
-
-
-<!-- CONTATO -->
-<section id="contato">
-  <div class="contato-info fade-in">
-    <div class="section-eyebrow">Fale conosco</div>
-    <h2>Vamos <em>conversar</em> sobre sua operação.</h2>
-    <p>Nenhuma transportadora é igual. Por isso começamos sempre com uma conversa — sem script, sem pressão. Apenas entendendo o seu momento.</p>
-
-    <div class="contato-items">
-      <div class="contato-item">
-        <div class="contato-item-icon"></div>
-        <div>
-          <strong>Localização</strong>
-          <span>Rio Verde, Goiás — Brasil</span>
-        </div>
-      </div>
-      <div class="contato-item">
-        <div class="contato-item-icon"></div>
-        <div>
-          <strong>WhatsApp</strong>
-          <span>(62) 9 8118-9378</span>
-        </div>
-      </div>
-      <div class="contato-item">
-        <div class="contato-item-icon"></div>
-        <div>
-          <strong>E-mail</strong>
-          <span>contato@p2log.com.br</span>
-        </div>
-      </div>
-      <div class="contato-item">
-        <div class="contato-item-icon"></div>
-        <div>
-          <strong>LinkedIn</strong>
-          <span>linkedin.com/in/pablopraun</span>
-        </div>
-      </div>
+<!-- FAQ -->
+<section id="faq">
+  <div class="container faq-grid">
+    <div class="section-head reveal" style="margin-bottom:0">
+      <div class="eyebrow">Dúvidas frequentes</div>
+      <h2>Antes de <em>começar.</em></h2>
+      <p class="lead">Não encontrou sua resposta? Chame no WhatsApp — respondemos pessoalmente.</p>
     </div>
-  </div>
-
-  <div class="fade-in">
-    <div class="form-row">
-      <div class="form-group">
-        <label>Nome completo</label>
-        <input type="text" placeholder="Seu nome">
-      </div>
-      <div class="form-group">
-        <label>WhatsApp</label>
-        <input type="tel" placeholder="(00) 00000-0000">
-      </div>
+    <div class="faq-list reveal">
+      <details>
+        <summary>Vocês atendem transportadoras fora de Goiás?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <p>Sim. Estamos em Rio Verde (GO), mas atendemos transportadoras em todo o Brasil. Boa parte do trabalho é feita de forma remota, com visitas presenciais quando o projeto exige.</p>
+      </details>
+      <details>
+        <summary>Para qual porte de transportadora as soluções são indicadas?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <p>Nosso foco são transportadoras de médio porte que já sentem a falta de controle e indicadores, mas as ferramentas e a mentoria também se adaptam a operações menores em crescimento.</p>
+      </details>
+      <details>
+        <summary>Preciso usar o sistema ATUA para contratar?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <p>Não. A especialização em ATUA é um dos serviços, mas consultoria, planilhas, gestão de motoristas e mentoria funcionam com qualquer sistema — ou até sem sistema nenhum.</p>
+      </details>
+      <details>
+        <summary>Quanto tempo até ver resultado?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <p>Trabalhamos com ganhos rápidos nos primeiros 30 dias e melhorias estruturais entre 90 e 180 dias. Ferramentas como planilhas e fluxos de cadastro costumam ser entregues em poucos dias.</p>
+      </details>
+      <details>
+        <summary>Como funciona o primeiro contato?<svg class="icon"><use href="#i-plus"/></svg></summary>
+        <p>Uma conversa sem custo e sem compromisso para entender o momento da sua operação. A partir dela, indicamos o caminho e enviamos uma proposta clara, com escopo e prazos.</p>
+      </details>
     </div>
-    <div class="form-group">
-      <label>E-mail</label>
-      <input type="email" placeholder="seuemail@empresa.com.br">
-    </div>
-    <div class="form-group">
-      <label>Nome da transportadora</label>
-      <input type="text" placeholder="Razão social ou nome fantasia">
-    </div>
-    <div class="form-group">
-      <label>Qual é o seu maior desafio?</label>
-      <select>
-        <option value="">Selecione um serviço...</option>
-        <option>Mentoria para Gestores</option>
-        <option>Cadastro Rápido de Motoristas</option>
-        <option>Gerenciadora de Riscos</option>
-        <option>Consulta de Motoristas</option>
-        <option>Base de Referências de Viagens</option>
-        <option>Planilhas de Gestão (Frota / Caixa)</option>
-        <option>Especialização no Sistema ATUA</option>
-      </select>
-    </div>
-    <div class="form-group">
-      <label>Mensagem (opcional)</label>
-      <textarea placeholder="Conte um pouco sobre sua operação..."></textarea>
-    </div>
-    <button class="btn-primary" style="width:100%;border:none;cursor:pointer;font-size:14px;">
-      Enviar mensagem →
-    </button>
   </div>
 </section>
 
+<!-- CONTATO -->
+<section id="contato">
+  <div class="container contact-grid">
+    <div class="reveal">
+      <div class="eyebrow">Fale conosco</div>
+      <h2>Vamos <em>conversar</em> sobre sua operação.</h2>
+      <p class="lead" style="margin-top:22px">Nenhuma transportadora é igual. Por isso começamos sempre com uma conversa — sem script, sem pressão. Apenas entendendo o seu momento.</p>
+
+      <div class="contact-items">
+        <a class="contact-item" href="https://wa.me/5562981189378" target="_blank" rel="noopener">
+          <span class="contact-icon"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <div><strong>WhatsApp</strong><span>(62) 9 8118-9378</span></div>
+        </a>
+        <a class="contact-item" href="mailto:contato@p2log.com.br">
+          <span class="contact-icon"><svg class="icon"><use href="#i-mail"/></svg></span>
+          <div><strong>E-mail</strong><span>contato@p2log.com.br</span></div>
+        </a>
+        <a class="contact-item" href="https://www.linkedin.com/in/pablopraun" target="_blank" rel="noopener">
+          <span class="contact-icon"><svg class="icon"><use href="#i-linkedin"/></svg></span>
+          <div><strong>LinkedIn</strong><span>linkedin.com/in/pablopraun</span></div>
+        </a>
+        <div class="contact-item">
+          <span class="contact-icon"><svg class="icon"><use href="#i-pin"/></svg></span>
+          <div><strong>Localização</strong><span>Rio Verde, Goiás — atendimento em todo o Brasil</span></div>
+        </div>
+      </div>
+    </div>
+
+    <form class="form reveal" id="contact-form" novalidate>
+      <h3>Solicite um contato</h3>
+      <p>Preencha os campos e continue a conversa direto no nosso WhatsApp.</p>
+      <div class="form-row">
+        <div class="field">
+          <label for="f-nome">Nome completo <i>*</i></label>
+          <input id="f-nome" name="nome" type="text" placeholder="Seu nome" autocomplete="name" required>
+          <div class="field-error">Informe seu nome.</div>
+        </div>
+        <div class="field">
+          <label for="f-whats">WhatsApp <i>*</i></label>
+          <input id="f-whats" name="whatsapp" type="tel" placeholder="(00) 00000-0000" autocomplete="tel" inputmode="tel" required>
+          <div class="field-error">Informe um telefone válido com DDD.</div>
+        </div>
+      </div>
+      <div class="field">
+        <label for="f-email">E-mail</label>
+        <input id="f-email" name="email" type="email" placeholder="seuemail@empresa.com.br" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="f-empresa">Transportadora</label>
+        <input id="f-empresa" name="empresa" type="text" placeholder="Razão social ou nome fantasia" autocomplete="organization">
+      </div>
+      <div class="field">
+        <label for="f-servico">Serviço de interesse</label>
+        <select id="f-servico" name="servico">
+          <option value="">Selecione um serviço…</option>
+          <option>Mentoria para Gestores</option>
+          <option>Cadastro Rápido de Motoristas</option>
+          <option>Gerenciadora de Riscos</option>
+          <option>Consulta de Motoristas</option>
+          <option>Base de Referências de Viagens</option>
+          <option>Planilhas de Gestão (Frota / Caixa)</option>
+          <option>Especialização no Sistema ATUA</option>
+          <option>Outro / Ainda não sei</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="f-msg">Mensagem</label>
+        <textarea id="f-msg" name="mensagem" placeholder="Conte um pouco sobre sua operação e seu principal desafio…"></textarea>
+      </div>
+      <button type="submit" class="btn btn-gold">Enviar pelo WhatsApp <svg class="icon"><use href="#i-arrow"/></svg></button>
+      <p class="form-note"><svg class="icon"><use href="#i-lock"/></svg>Seus dados são usados apenas para retornarmos o contato.</p>
+    </form>
+  </div>
+</section>
+
+</main>
+
 <!-- FOOTER -->
 <footer>
-  <div class="footer-main">
-    <div class="footer-brand">
-      <div class="nav-logo" style="display:flex;flex-direction:column;align-items:flex-start;gap:0;">
-        <div style="display:flex;align-items:baseline;line-height:1;">
-          <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f5f3ef;line-height:1;">P</span>
-          <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#D4A017;line-height:1;">2</span>
-          <span style="font-family:'Bebas Neue',sans-serif;font-size:32px;color:#f5f3ef;line-height:1;margin-left:5px;letter-spacing:2px;">LOG</span>
-        </div>
-        <div style="height:1.5px;width:100%;background:linear-gradient(90deg,#D4A017,rgba(212,160,23,0.2));margin-top:2px;"></div>
-        <div style="font-family:'Sora',sans-serif;font-size:7px;color:#555;letter-spacing:0.15em;text-transform:uppercase;margin-top:2px;">Soluções em Logística</div>
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a href="#topo" class="logo" aria-label="P2 LOG Soluções — voltar ao topo">
+          <span class="logo-word">P<b>2</b><span>LOG</span></span>
+          <span class="logo-rule"></span>
+          <span class="logo-tag">Soluções em Logística</span>
+        </a>
+        <p>Consultoria administrativa e operacional especializada em transportadoras. Do diagnóstico à transformação digital.</p>
       </div>
-      <p>Consultoria administrativa e operacional especializada em transportadoras. Do diagnóstico à transformação digital.</p>
+      <div class="footer-col">
+        <h4>Serviços</h4>
+        <ul>
+          <li><a href="#servicos">Mentoria para Gestores</a></li>
+          <li><a href="#servicos">Cadastro de Motoristas</a></li>
+          <li><a href="#servicos">Gerenciadora de Riscos</a></li>
+          <li><a href="#servicos">Consulta de Motoristas</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Ferramentas</h4>
+        <ul>
+          <li><a href="#servicos">Referências de Viagens</a></li>
+          <li><a href="#servicos">Planilhas de Gestão</a></li>
+          <li><a href="#servicos">Especialização ATUA</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li><a href="https://wa.me/5562981189378" target="_blank" rel="noopener">(62) 9 8118-9378</a></li>
+          <li><a href="mailto:contato@p2log.com.br">contato@p2log.com.br</a></li>
+          <li>Rio Verde · GO</li>
+        </ul>
+      </div>
     </div>
-
-    <div class="footer-col">
-      <h4>Serviços</h4>
-      <ul>
-        <li><a href="#">Mentoria para Gestores</a></li>
-        <li><a href="#">Onboard de Motoristas</a></li>
-        <li><a href="#">Cadastro Rápido</a></li>
-        <li><a href="#">Gerenciadora de Riscos</a></li>
-        <li><a href="#">Consulta de Motoristas</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Ferramentas</h4>
-      <ul>
-        <li><a href="#">Base de Referências de Viagens</a></li>
-        <li><a href="#">Planilha de Gestão de Frota</a></li>
-        <li><a href="#">Planilha de Gestão de Caixa</a></li>
-        <li><a href="#">Especialização ATUA · NStech</a></li>
-      </ul>
-    </div>
-
-    <div class="footer-col">
-      <h4>Links</h4>
-      <ul>
-        <li><a href="#">Sobre Pablo Praun</a></li>
-        <li><a href="#">Blog · Praun Co.</a></li>
-        <li><a href="#">LinkedIn</a></li>
-        <li><a href="#">Instagram</a></li>
-        <li><a href="#">Política de Privacidade</a></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="footer-bottom">
-    <p>© 2025 P2 LOG Soluções. Rio Verde, GO. CNPJ: 64.582.888/0001-09 | <span>Feito com estratégia.</span></p>
-    <div class="social-links">
-      <a href="#" class="social-link" title="LinkedIn">in</a>
-      <a href="#" class="social-link" title="Instagram">ig</a>
-      <a href="#" class="social-link" title="TikTok">tt</a>
-      <a href="#" class="social-link" title="X"></a>
+    <div class="footer-bottom">
+      <p>© <span id="year">2025</span> P2 LOG Soluções · CNPJ 64.582.888/0001-09 · Rio Verde, GO</p>
+      <div class="socials">
+        <a href="https://www.linkedin.com/in/pablopraun" class="social" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#i-linkedin"/></svg></a>
+        <a href="https://wa.me/5562981189378" class="social" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="icon"><use href="#i-phone"/></svg></a>
+        <a href="mailto:contato@p2log.com.br" class="social" aria-label="E-mail"><svg class="icon"><use href="#i-mail"/></svg></a>
+      </div>
     </div>
   </div>
 </footer>
 
+<a href="https://wa.me/5562981189378?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20P2%20LOG%20e%20gostaria%20de%20saber%20mais." class="wa-float" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp">
+  <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.6l-.4-.2-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.8-3.8-1.8-5.9 0-5.9 4.9-10.6 10.9-10.6s10.9 4.8 10.9 10.6-4.9 10.6-10.9 10.6zm6-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.1 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
+</a>
+
 <script>
-  // Fade in on scroll
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry, i) => {
-      if (entry.isIntersecting) {
-        setTimeout(() => {
-          entry.target.classList.add('visible');
-        }, i * 80);
-        observer.unobserve(entry.target);
-      }
+  document.body.classList.remove('no-js');
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Reveal on scroll
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
     });
-  }, { threshold: 0.1 });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = (i % 4) * 70 + 'ms';
+    io.observe(el);
+  });
 
-  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  // Nav state
+  const nav = document.getElementById('nav');
+  const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 20);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 
-  // Nav scroll effect
-  window.addEventListener('scroll', () => {
-    const nav = document.querySelector('nav');
-    if (window.scrollY > 50) {
-      nav.style.padding = '14px 60px';
-    } else {
-      nav.style.padding = '20px 60px';
-    }
+  // Mobile menu
+  const menuBtn = document.getElementById('menu-btn');
+  const setMenu = (open) => {
+    nav.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open);
+    menuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    menuBtn.querySelector('use').setAttribute('href', open ? '#i-close' : '#i-menu');
+  };
+  menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+  document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+
+  // Phone mask
+  const phone = document.getElementById('f-whats');
+  phone.addEventListener('input', () => {
+    const d = phone.value.replace(/\D/g, '').slice(0, 11);
+    let v = d;
+    if (d.length > 2) v = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 7) v = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(-4);
+    phone.value = v;
+  });
+
+  // Form -> WhatsApp
+  document.getElementById('contact-form').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const f = ev.target;
+    const nome = f.nome.value.trim();
+    const tel = f.whatsapp.value.replace(/\D/g, '');
+    const nomeOk = nome.length >= 2;
+    const telOk = tel.length >= 10;
+    f.nome.closest('.field').classList.toggle('invalid', !nomeOk);
+    f.whatsapp.closest('.field').classList.toggle('invalid', !telOk);
+    if (!nomeOk) { f.nome.focus(); return; }
+    if (!telOk) { f.whatsapp.focus(); return; }
+
+    const val = (k) => f[k].value.trim();
+    const dados = [
+      '*Nome:* ' + nome,
+      '*WhatsApp:* ' + f.whatsapp.value,
+      val('email') && '*E-mail:* ' + val('email'),
+      val('empresa') && '*Transportadora:* ' + val('empresa'),
+      val('servico') && '*Interesse:* ' + val('servico')
+    ].filter(Boolean);
+    let texto = 'Olá! Vim pelo site da P2 LOG.\n\n' + dados.join('\n');
+    if (val('mensagem')) texto += '\n\n' + val('mensagem');
+    window.open('https://wa.me/5562981189378?text=' + encodeURIComponent(texto), '_blank', 'noopener');
   });
 </script>
 

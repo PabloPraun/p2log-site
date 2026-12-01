@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /salao/
+Disallow: /centrallogistica/
+
+Sitemap: https://p2log.com.br/sitemap.xml
