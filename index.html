@@ -195,6 +195,56 @@
   .celulares figcaption{text-align:center;margin-top:14px;font-weight:600}
   .celulares small{display:block;color:var(--cinza);font-size:13px;font-weight:400}
 
+
+  /* PROBLEMAS: estrada */
+  .estrada{position:relative;margin-top:40px}
+  .estrada svg{width:100%;height:auto;display:block}
+  .pino{position:absolute;transform:translate(-50%,-50%);width:54px;height:54px;border-radius:50%;background:var(--pet);border:4px solid var(--lima);color:var(--lima);display:grid;place-items:center;font-family:'Barlow Condensed';font-weight:800;font-size:24px;box-shadow:0 10px 24px rgba(14,42,47,.3)}
+  .pino::after{content:'!';position:absolute;top:-30px;left:50%;transform:translateX(-50%);width:26px;height:24px;background:#ff8a3d;color:#fff;font-size:16px;display:grid;place-items:center;clip-path:polygon(50% 0,100% 100%,0 100%);padding-top:6px}
+  .probs{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 34px;margin-top:20px}
+  .prob{display:flex;gap:16px}
+  .prob b{flex:none;width:38px;height:38px;border-radius:50%;background:var(--pet);color:var(--lima);display:grid;place-items:center;font-family:'Barlow Condensed';font-size:20px}
+  .prob h3{font-size:25px;color:var(--pet);line-height:1.1;margin-bottom:4px}
+  .prob h3 span{display:block;font-family:'Inter';font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#5d8a84;margin-bottom:2px}
+  .prob p{font-size:15px;color:var(--muted)}
+  /* SOLUCAO */
+  .solucao{display:grid;grid-template-columns:1fr 1.05fr;gap:50px;align-items:center;margin-top:50px}
+  .sols{display:grid;grid-template-columns:1fr 1fr;gap:30px 28px}
+  .sol h3{font-size:26px;line-height:1.05;margin-bottom:6px}
+  .sol h3 em{font-style:normal;color:var(--lima);display:block}
+  .sol p{font-size:14px;color:var(--cinza)}
+  .sol i{display:block;height:4px;border-radius:2px;background:rgba(159,189,184,.25);margin-top:16px;position:relative}
+  .sol i::after{content:'';position:absolute;left:35%;width:30%;top:0;bottom:0;background:var(--lima);border-radius:2px}
+  .aparelhos{position:relative;min-height:520px}
+  .note{position:absolute;right:0;top:20px;width:86%;background:#f4f8f7;color:var(--txt);border-radius:16px;border:8px solid #08191c;box-shadow:0 30px 70px rgba(0,0,0,.45);padding:18px 18px 18px 64px;min-height:380px}
+  .note .lat{position:absolute;left:0;top:0;bottom:0;width:48px;background:var(--pet);border-radius:8px 0 0 8px;display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:18px}
+  .note .lat span{width:18px;height:18px;border-radius:5px;background:rgba(159,189,184,.35)}
+  .note .lat span:first-child{background:var(--lima)}
+  .note h4{font-family:'Barlow Condensed';font-size:24px;margin-bottom:12px}
+  .note .kpis b{font-size:22px;white-space:nowrap}
+  .barras{display:flex;align-items:flex-end;gap:8px;height:110px;margin-top:14px;background:#fff;border-radius:12px;padding:12px}
+  .barras span{flex:1;background:#c9dcd7;border-radius:4px 4px 0 0}
+  .barras span.h{background:var(--pet)} .barras span.l{background:var(--lima)}
+  .fone2{position:absolute;left:0;bottom:0;width:41%;background:#08191c;border-radius:34px;padding:9px;box-shadow:0 30px 60px rgba(0,0,0,.55);z-index:2}
+  .fone2 .t{background:var(--off);color:var(--txt);border-radius:26px;overflow:hidden;padding:0 12px 14px}
+  .fone2 .c{background:var(--pet);color:var(--off);margin:0 -12px 10px;padding:22px 14px 14px;border-radius:0 0 16px 16px}
+  .fone2 .c small{color:var(--cinza);font-size:11px;display:block}
+  .fone2 .c b{font-family:'Barlow Condensed';font-size:28px;color:var(--lima);display:block;line-height:1.1}
+  .atalhos{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:4px 0 8px}
+  .atalhos div{background:#fff;border-radius:10px;padding:8px 2px;text-align:center;font-size:10px;font-weight:600}
+  .atalhos div i{display:block;width:20px;height:20px;border-radius:6px;background:var(--pet);margin:0 auto 4px}
+  .fone2 .lin{font-size:12px;padding:9px 10px;margin-top:6px}
+  .fone2 .lin small{font-size:10px}
+  /* DRIVER acesso */
+  .acesso{margin-top:56px;background:var(--pet2);border:1px solid var(--linha);border-radius:20px;padding:34px}
+  .acesso h3{font-size:34px;margin-bottom:6px} .acesso h3 em{font-style:normal;color:var(--lima)}
+  .acesso>p{color:var(--cinza);margin-bottom:22px}
+  .acesso-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .acesso-grid div{background:var(--pet);border:1px solid var(--linha);border-radius:14px;padding:18px}
+  .acesso-grid strong{display:block;font-size:16px;margin-bottom:4px}
+  .acesso-grid span{font-size:13px;color:var(--cinza)}
+  .acesso-grid div::before{content:'';display:block;width:26px;height:4px;border-radius:2px;background:var(--lima);margin-bottom:12px}
+
   /* SOB MEDIDA / IDEIAS */
   .ideias{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
   .ideia{background:var(--pet2);border:1px solid var(--linha);border-radius:14px;padding:24px}
@@ -279,9 +329,13 @@
     .fluxo{grid-template-columns:repeat(4,1fr)}
     .ideias,.consul,.passos{grid-template-columns:1fr 1fr}
     .celulares{grid-template-columns:repeat(3,1fr);gap:14px}
+    .solucao{grid-template-columns:1fr} .probs{grid-template-columns:1fr 1fr} .acesso-grid{grid-template-columns:1fr 1fr}
     .rodape{grid-template-columns:1fr}
   }
   @media (max-width:600px){
+    .probs,.sols,.acesso-grid{grid-template-columns:1fr}
+    .pino{width:34px;height:34px;font-size:16px;border-width:3px} .pino::after{top:-22px;width:18px;height:16px;font-size:11px}
+    .aparelhos{min-height:0} .note{display:none} .fone2{position:relative;width:72%;margin:0 auto}
     .cena{padding:16px 12px 56px}
     .chips{grid-template-columns:1fr;gap:8px} .chips .chip:nth-child(2n){transform:none;margin-left:24px}
     .chip{font-size:12px;padding:8px 10px} .chip b{font-size:12px} .chip i{width:24px;height:24px}
@@ -306,6 +360,7 @@
     <a href="#inicio" class="logo" aria-label="P2 LOG"><b>P<span>2</span> LOG</b><i></i><small>Soluções em Logística</small></a>
     <ul>
       <li><a href="#ecossistema">Ecossistema</a></li>
+      <li><a href="#problemas">Problemas</a></li>
       <li><a href="#modulos">Plataforma</a></li>
       <li><a href="#driver">Motorista</a></li>
       <li><a href="#sob-medida">Sob medida</a></li>
@@ -432,19 +487,53 @@
   </div>
 </section>
 
-<!-- DORES -->
-<section class="claro">
+<!-- PROBLEMAS -->
+<section class="claro" id="problemas">
   <div class="wrap">
-    <div class="eyebrow">O problema</div>
-    <h2>Onde o transporte <em>perde dinheiro</em> hoje.</h2>
-    <p class="lead">Não é falta de carga. É falta de controle entre setores, empresas e pessoas.</p>
-    <div class="dores">
-      <div class="dor fade"><h3>Frete parado sem dono</h3><p>Ninguém sabe em que setor o frete travou nem há quanto tempo.</p></div>
-      <div class="dor fade"><h3>Valor que não bate</h3><p>Cobrança da subcontratada acima do combinado passa sem ninguém ver.</p></div>
-      <div class="dor fade"><h3>Serviço sem fatura</h3><p>Viagem entregue que ninguém faturou é dinheiro parado.</p></div>
-      <div class="dor fade"><h3>Manifesto esquecido</h3><p>MDF-e em aberto ou rejeitado vira bloqueio e multa.</p></div>
-      <div class="dor fade"><h3>Caminhão parado na oficina</h3><p>Orçamento perdido no WhatsApp, peça errada, manutenção vencida.</p></div>
-      <div class="dor fade"><h3>Diretoria às cegas</h3><p>Números montados à mão, tarde, sem saber quem cobrar.</p></div>
+    <div class="eyebrow">Os problemas</div>
+    <h2>A estrada até o lucro <em>tem buracos.</em></h2>
+    <p class="lead">Não é falta de carga. É falta de controle entre setores, empresas e pessoas. Estes são os trechos onde o transporte mais perde.</p>
+    <div class="estrada fade">
+      <svg viewBox="0 0 1200 300" aria-hidden="true">
+        <path id="rua-borda" d="M-30 240 C 140 250, 170 70, 330 80 S 520 250, 650 220 S 830 50, 970 80 S 1140 240, 1240 220" fill="none" stroke="#0b2226" stroke-width="64" stroke-linecap="round"/>
+        <path id="rua" d="M-30 240 C 140 250, 170 70, 330 80 S 520 250, 650 220 S 830 50, 970 80 S 1140 240, 1240 220" fill="none" stroke="#1d3a3f" stroke-width="54" stroke-linecap="round"/>
+        <path d="M-30 240 C 140 250, 170 70, 330 80 S 520 250, 650 220 S 830 50, 970 80 S 1140 240, 1240 220" fill="none" stroke="#B8F04A" stroke-width="4" stroke-dasharray="22 20" opacity=".8"/>
+        <g opacity=".5" stroke="#0b2226" stroke-width="3" fill="none"><path d="M470 200l14 10-6 14"/><path d="M890 96l-10 12 8 10"/><path d="M220 150l12 4"/></g>
+      </svg>
+      <div class="pino" data-f="0.1">1</div><div class="pino" data-f="0.26">2</div><div class="pino" data-f="0.43">3</div><div class="pino" data-f="0.58">4</div><div class="pino" data-f="0.75">5</div><div class="pino" data-f="0.9">6</div>
+    </div>
+    <div class="probs"><div class="prob fade"><b>1</b><div><h3><span>Operação</span>espalhada</h3><p>WhatsApp, planilha, e-mail e sistemas que não conversam. Retrabalho todo dia.</p></div></div><div class="prob fade"><b>2</b><div><h3><span>Risco</span>fiscal</h3><p>Documento emitido errado, manifesto esquecido e a multa chegando depois.</p></div></div><div class="prob fade"><b>3</b><div><h3><span>Operação</span>no escuro</h3><p>Ninguém sabe onde está o frete, o que falta receber nem quem está parado.</p></div></div><div class="prob fade"><b>4</b><div><h3><span>Cada um</span>do seu jeito</h3><p>Informação chega de formas diferentes e a conferência vira caça ao erro.</p></div></div><div class="prob fade"><b>5</b><div><h3><span>Dinheiro</span>escapando</h3><p>Frete feito, documento emitido e valor a receber não se encontram.</p></div></div><div class="prob fade"><b>6</b><div><h3><span>Crescer</span>dá medo</h3><p>Mais motoristas e subcontratados significam mais risco e mais gente para controlar.</p></div></div></div>
+  </div>
+</section>
+
+<!-- SOLUCAO -->
+<section id="solucao">
+  <div class="wrap">
+    <div class="eyebrow">A solução</div>
+    <h2>Tudo num lugar só, <em>do escritório à boleia.</em></h2>
+    <p class="lead">O ecossistema P2 junta operação, documentos, dinheiro e motorista. A transportadora vê no painel, e o motorista acompanha no celular.</p>
+    <div class="solucao">
+      <div class="sols">
+        <div class="sol fade"><h3>Gestão<em>de fretes</em></h3><p>Cada frete com etapa, responsável e tempo, do pedido à entrega.</p><i></i></div>
+        <div class="sol fade"><h3>Emissão<em>e fiscal</em></h3><p>Conferência antes de emitir e alerta antes de virar multa.</p><i></i></div>
+        <div class="sol fade"><h3>Gestão<em>financeira</em></h3><p>A receber, cobranças e divergências encontradas sozinhas.</p><i></i></div>
+        <div class="sol fade"><h3>Motorista<em>conectado</em></h3><p>Cargas, viagem, documentos e conversa no app P2 Driver.</p><i></i></div>
+        <div class="sol fade"><h3>Frota, oficina<em>e peças</em></h3><p>Manutenção no prazo, orçamento aprovado e peça certa.</p><i></i></div>
+        <div class="sol fade"><h3>Dados<em>e indicadores</em></h3><p>Margem, custos e gargalos em um painel, sem relatório à mão.</p><i></i></div>
+      </div>
+      <div class="aparelhos fade" role="img" aria-label="Ilustração de um painel no computador e do app no celular">
+        <div class="note"><div class="lat"><span></span><span></span><span></span><span></span><span></span></div>
+          <h4>Visão geral</h4>
+          <div class="kpis"><div class="esc"><b>38</b><span>fretes andando</span></div><div><b>R$ 412 mil</b><span>a receber</span></div><div><b>3</b><span>alertas hoje</span></div></div>
+          <div class="barras"><span style="height:40%"></span><span style="height:55%"></span><span class="h" style="height:48%"></span><span style="height:70%"></span><span class="h" style="height:62%"></span><span style="height:80%"></span><span class="l" style="height:92%"></span></div>
+          <div class="lin"><div>Cobrança acima do combinado<br><small>Fiscal · hoje</small></div><span class="pill medio">cobrar</span></div>
+        </div>
+        <div class="fone2"><div class="t"><div class="c"><small>Olá, motorista</small><b>R$ 8.420</b><small>a receber dos seus fretes</small></div>
+          <div class="atalhos"><div><i></i>Cargas</div><div><i></i>Viagem</div><div><i></i>Docs</div><div><i></i>Abastecer</div></div>
+          <div class="lin"><div>Próxima viagem<br><small>Carregamento amanhã, 7h</small></div><span class="pill lima">ver</span></div>
+          <div class="lin"><div>Revisão do caminhão<br><small>Faltam 1.200 km</small></div><span class="pill medio">agendar</span></div>
+        </div></div>
+      </div>
     </div>
   </div>
 </section>
@@ -568,6 +657,20 @@
       <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Conversa</b><span>Com a transportadora</span></div>
         <div class="balao ia">Carga liberada. Pode seguir para o carregamento.</div><div class="balao eu">Chego em 30 minutos.</div><div class="balao ia">Combinado. Envie a foto da nota pelo app.</div></div></div>
         <figcaption>Conversa registrada<small>Fora do WhatsApp, com histórico</small></figcaption></div>
+    </div>
+    <div class="acesso fade">
+      <h3>O motorista tem acesso <em>a tudo isso.</em></h3>
+      <p>No celular, gratuito, com um login só para todas as empresas com que trabalha.</p>
+      <div class="acesso-grid">
+        <div><strong>Cargas por perto</strong><span>No raio que ele escolher.</span></div>
+        <div><strong>Viagem passo a passo</strong><span>Carregou, saiu, chegou, descarregou.</span></div>
+        <div><strong>Documentos da viagem</strong><span>Tudo à mão na hora da fiscalização.</span></div>
+        <div><strong>Recebimentos</strong><span>Quanto recebeu e quanto falta receber.</span></div>
+        <div><strong>Abastecimento</strong><span>Km e litros lançados no app.</span></div>
+        <div><strong>Manutenção</strong><span>Aviso de revisão e histórico do caminhão.</span></div>
+        <div><strong>Oficina e peças</strong><span>Orçamento e pedido sem sair do app.</span></div>
+        <div><strong>Conversa com a empresa</strong><span>Combinado registrado, fora do WhatsApp.</span></div>
+      </div>
     </div>
   </div>
 </section>
@@ -715,6 +818,10 @@
     t.classList.add('ativo');document.getElementById('m-'+t.dataset.m).classList.add('ativo');
   }));
   document.querySelectorAll('#nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('aberto')));
+  const rua=document.getElementById('rua');
+  function pinos(){const svg=rua.ownerSVGElement,r=svg.getBoundingClientRect(),k=r.width/1200,L=rua.getTotalLength();
+    document.querySelectorAll('.pino').forEach(p=>{const pt=rua.getPointAtLength(L*+p.dataset.f);p.style.left=(pt.x*k)+'px';p.style.top=(pt.y*k)+'px';});}
+  if(rua){pinos();new ResizeObserver(pinos).observe(rua.ownerSVGElement);}
   function enviar(ev){
     ev.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
