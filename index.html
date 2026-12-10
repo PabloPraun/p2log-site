@@ -45,9 +45,6 @@
   /* NAV */
   nav{position:fixed;top:0;left:0;right:0;z-index:50;background:rgba(14,42,47,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--linha)}
   nav .wrap{display:flex;align-items:center;justify-content:space-between;height:74px}
-  nav ul{display:flex;gap:34px;list-style:none}
-  nav ul a{text-decoration:none;font-size:14px;font-weight:500;color:var(--cinza);transition:color .2s}
-  nav ul a:hover{color:var(--lima)}
   .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:10px;font-weight:600;font-size:15px;text-decoration:none;border:0;cursor:pointer;transition:transform .15s,box-shadow .2s,background .2s;font-family:'Inter',sans-serif}
   .btn-lima{background:var(--lima);color:var(--pet)}
   .btn-lima:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(184,240,74,.25)}
@@ -245,6 +242,52 @@
   .acesso-grid span{font-size:13px;color:var(--cinza)}
   .acesso-grid div::before{content:'';display:block;width:26px;height:4px;border-radius:2px;background:var(--lima);margin-bottom:12px}
 
+
+  /* ESTRUTURA NOVA */
+  nav .menu{display:flex;gap:28px;list-style:none;align-items:center}
+  nav .menu>li{position:relative}
+  nav .menu a{text-decoration:none;font-size:14px;font-weight:500;color:var(--cinza)}
+  nav .menu a:hover{color:var(--lima)}
+  nav .sub>a::after{content:' ▾';font-size:10px}
+  nav .sub ul{display:none;position:absolute;top:100%;left:-16px;background:var(--pet);border:1px solid var(--linha);border-radius:12px;padding:10px;list-style:none;min-width:230px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+  nav .sub:hover ul,nav .sub:focus-within ul{display:block}
+  nav .sub ul a{display:block;padding:9px 12px;border-radius:8px}
+  nav .sub ul a:hover{background:var(--pet2)}
+  nav .sub ul::before{content:'';position:absolute;top:-14px;left:0;right:0;height:14px}
+  .nav-acoes{display:flex;gap:10px;align-items:center}
+  .hero2{text-align:center;max-width:980px;position:relative}
+  .hero2 .eyebrow{justify-content:center}
+  .hero2 p{font-size:19px;color:var(--cinza);font-weight:300;max-width:720px;margin:0 auto 34px}
+  .hero2 .hero-acoes{justify-content:center}
+  .hero-foto{max-width:1240px;margin:56px auto 0;padding:0 20px;position:relative}
+  .hero-foto img{width:100%;border-radius:18px}
+  .nums{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .num-card{background:#fff;border:1px solid #d3e2de;border-radius:18px;padding:34px}
+  .num-card b{font-family:'Barlow Condensed';font-weight:800;font-size:96px;line-height:.9;color:var(--pet);display:block}
+  .num-card h3{font-size:28px;color:var(--pet);margin:6px 0 10px}
+  .num-card p{color:var(--muted);font-size:15px}
+  .num-card:nth-child(2) b{background:linear-gradient(transparent 62%,var(--lima) 62%);display:inline-block}
+  .para2{font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#5d8a84;margin-bottom:8px}
+  .func-ia{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;background:var(--pet);color:var(--off);border-radius:22px;padding:40px;margin-top:44px;scroll-margin-top:90px}
+  .func-ia .para2{color:var(--lima)}
+  .func-ia h3{font-size:36px;margin-bottom:12px}
+  .func-ia p{color:var(--cinza)}
+  .ok{list-style:none;margin-top:18px;display:grid;gap:10px}
+  .ok li{padding-left:28px;position:relative}
+  .ok li::before{content:'✓';position:absolute;left:0;top:0;width:20px;height:20px;border-radius:50%;background:var(--lima);color:var(--pet);font-size:12px;display:grid;place-items:center;font-weight:700}
+  .func-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:18px}
+  .func{background:#fff;border:1px solid #d3e2de;border-radius:18px;padding:28px;scroll-margin-top:90px}
+  .func h3{font-size:26px;color:var(--pet);margin-bottom:8px}
+  .func p{font-size:15px;color:var(--muted)}
+  .fotos{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+  .fotos figure{border-radius:16px;overflow:hidden;border:1px solid var(--linha);background:#0b2226}
+  .fotos figcaption{padding:12px 16px;font-family:'Barlow Condensed';font-size:22px;font-weight:700}
+  .tab{scroll-margin-top:110px}
+  .wa-float{position:fixed;right:20px;bottom:20px;z-index:60;display:flex;align-items:center;gap:10px;background:#25D366;color:#073b1c;font-weight:700;text-decoration:none;padding:14px 22px;border-radius:40px;box-shadow:0 12px 30px rgba(0,0,0,.35);font-size:16px}
+  .wa-float svg{width:24px;height:24px;fill:none;stroke:#073b1c;stroke-width:2}
+  .wa-float:hover{transform:translateY(-2px)}
+  section[id]{scroll-margin-top:74px}
+
   /* SOB MEDIDA / IDEIAS */
   .ideias{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
   .ideia{background:var(--pet2);border:1px solid var(--linha);border-radius:14px;padding:24px}
@@ -319,9 +362,15 @@
 
   @media (max-width:980px){
     section{padding:80px 0}
-    nav ul,nav .btn-sm{display:none}
+    nav .menu{display:none}
     .menu-btn{display:block}
-    nav.aberto ul{display:flex;flex-direction:column;position:absolute;top:74px;left:0;right:0;background:var(--pet);padding:20px 28px;gap:18px;border-bottom:1px solid var(--linha)}
+    nav.aberto .menu{display:flex;flex-direction:column;align-items:flex-start;position:absolute;top:74px;left:0;right:0;background:var(--pet);padding:18px 28px 26px;gap:14px;border-bottom:1px solid var(--linha);max-height:calc(100vh - 74px);overflow:auto}
+    nav.aberto .menu a{font-size:18px;color:var(--off)}
+    nav .sub>a::after{content:''}
+    nav.aberto .sub ul{display:block;position:static;background:none;border:0;box-shadow:none;padding:4px 0 0 0;min-width:0}
+    nav.aberto .sub ul a{font-size:17px;color:var(--cinza);padding:7px 0}
+    nav.aberto .sub ul a::before{content:'· '}
+    .func-ia{grid-template-columns:1fr} .func-grid,.nums{grid-template-columns:1fr} .fotos{grid-template-columns:1fr}
     .hero,.liga,.sobre,.contato{grid-template-columns:1fr}
     .hero-vis{margin:10px 0 40px}
     .eco-grid,.dores,.seg{grid-template-columns:1fr 1fr}
@@ -333,6 +382,7 @@
     .rodape{grid-template-columns:1fr}
   }
   @media (max-width:600px){
+    .num-card b{font-size:76px} .func-ia{padding:24px} .wa-float span{display:none} .wa-float{padding:14px} .hero-foto{padding:0 12px}
     .probs,.sols,.acesso-grid{grid-template-columns:1fr}
     .pino{width:34px;height:34px;font-size:16px;border-width:3px} .pino::after{top:-22px;width:18px;height:16px;font-size:11px}
     .aparelhos{min-height:0} .note{display:none} .fone2{position:relative;width:72%;margin:0 auto}
@@ -358,59 +408,70 @@
 <nav id="nav">
   <div class="wrap">
     <a href="#inicio" class="logo" aria-label="P2 LOG"><b>P<span>2</span> LOG</b><i></i><small>Soluções em Logística</small></a>
-    <ul>
-      <li><a href="#ecossistema">Ecossistema</a></li>
-      <li><a href="#problemas">Problemas</a></li>
-      <li><a href="#modulos">Plataforma</a></li>
-      <li><a href="#driver">Motorista</a></li>
-      <li><a href="#sob-medida">Sob medida</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-      <li><a href="#contato">Contato</a></li>
+    <ul class="menu">
+      <li><a href="#inicio">Inicial</a></li>
+      <li class="sub"><a href="#modulos">Módulos</a>
+        <ul>
+          <li><a href="#operacao-fretes" data-tab="op">Operação e fretes</a></li>
+          <li><a href="#financeiro-fiscal" data-tab="fn">Financeiro e fiscal</a></li>
+          <li><a href="#estoque-compras" data-tab="es">Estoque e compras</a></li>
+          <li><a href="#frota-oficina" data-tab="fr">Frota e oficina</a></li>
+          <li><a href="#pessoas-equipes" data-tab="pe">Pessoas e equipes</a></li>
+          <li><a href="#paineis-relatorios" data-tab="ge">Painéis e relatórios</a></li>
+        </ul></li>
+      <li class="sub"><a href="#funcoes">Funções</a>
+        <ul>
+          <li><a href="#ia-whatsapp">IA e WhatsApp</a></li>
+          <li><a href="#acessos-integracao">Acessos e integração</a></li>
+          <li><a href="#implantacao">Implantação</a></li>
+          <li><a href="#setores">Setores</a></li>
+        </ul></li>
+      <li><a href="#quem-somos">Quem somos</a></li>
     </ul>
-    <a href="#contato" class="btn btn-lima btn-sm">Fale conosco</a>
-    <button class="menu-btn" aria-label="Abrir menu" onclick="document.getElementById('nav').classList.toggle('aberto')">&#9776;</button>
+    <div class="nav-acoes">
+      <a href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20P2%20LOG%20e%20quero%20conhecer%20o%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn btn-lima btn-sm wa-link">Agendar</a>
+      <button class="menu-btn" aria-label="Abrir menu" aria-expanded="false" onclick="const n=document.getElementById('nav');n.classList.toggle('aberto');this.setAttribute('aria-expanded',n.classList.contains('aberto'))">&#9776;</button>
+    </div>
   </div>
 </nav>
 
 <!-- HERO -->
 <section id="inicio">
-  <div class="wrap hero">
-    <div>
-      <div class="eyebrow">Ecossistema P2</div>
-      <h1>Tecnologia para tudo que <em>roda sobre caminhão.</em></h1>
-      <p>Construímos sistemas para transportadoras, motoristas, frotas, oficinas, lojas de peças e todo negócio que vive do transporte rodoviário. Um ecossistema só, que cresce módulo a módulo.</p>
-      <div class="hero-acoes">
-        <a href="#ecossistema" class="btn btn-lima">Conhecer o ecossistema</a>
-        <a href="#contato" class="btn btn-linha">Tenho uma ideia</a>
-      </div>
-    </div>
-    <div class="hero-vis fade">
-      <div class="cena" role="img" aria-label="Ilustração: um caminhão e os avisos do ecossistema P2 ao redor">
-        <div class="chips">
-        <div class="chip"><i>✓</i><div><b>Frete liberado</b><span>Análise de risco aprovada</span></div></div>
-        <div class="chip"><i>OS</i><div><b>Orçamento aprovado</b><span>Oficina · troca de freio</span></div></div>
-        <div class="chip"><i>Pç</i><div><b>Peça separada</b><span>Loja · pronta para retirar</span></div></div>
-        <div class="chip"><i>▸</i><div><b>Motorista chegou</b><span>Descarga confirmada no app</span></div></div>
-        </div>
-        <svg class="caminhao" viewBox="0 0 520 170" aria-hidden="true"><rect x="10" y="18" width="300" height="104" rx="8" fill="#EAF2EF"/><rect x="10" y="18" width="300" height="104" rx="8" fill="none" stroke="#9FBDB8" stroke-width="2"/><text x="160" y="80" text-anchor="middle" font-family="Barlow Condensed,sans-serif" font-weight="800" font-size="40" fill="#0E2A2F">P<tspan fill="#7fae2e">2</tspan> LOG</text><path d="M318 46h86l44 40v36H318z" fill="#B8F04A"/><path d="M372 54h28l32 30h-60z" fill="#0E2A2F" opacity=".85"/><rect x="318" y="112" width="140" height="12" fill="#0E2A2F"/><rect x="6" y="120" width="456" height="8" rx="3" fill="#0b2226"/><g fill="#0b2226" stroke="#9FBDB8" stroke-width="4"><circle cx="70" cy="138" r="20"/><circle cx="118" cy="138" r="20"/><circle cx="250" cy="138" r="20"/><circle cx="410" cy="138" r="20"/></g><g fill="#B8F04A"><circle cx="70" cy="138" r="6"/><circle cx="118" cy="138" r="6"/><circle cx="250" cy="138" r="6"/><circle cx="410" cy="138" r="6"/></g></svg>
-        <div class="rodape-cena"><span>Transportadora</span><span>Motorista</span><span>Oficina</span><span>Loja de peças</span></div>
-      </div>
+  <div class="wrap hero2">
+    <div class="eyebrow">ERP com IA para o transporte</div>
+    <h1>O sistema de gestão de quem <em>vive de caminhão.</em></h1>
+    <p>Transportadora, frota própria, oficina, loja de peças e agro que transporta. Fretes, financeiro, fiscal, estoque e frota num sistema só, com IA e WhatsApp, feito no Brasil para a rotina do transporte.</p>
+    <div class="hero-acoes">
+      <a href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20P2%20LOG%20e%20quero%20conhecer%20o%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn btn-lima wa-link">Agendar uma demonstração</a>
+      <a href="#modulos" class="btn btn-linha">Ver os módulos</a>
     </div>
   </div>
+  <div class="hero-foto fade"><img src="img/bitrem.webp" alt="Bitrem com a marca P2 LOG" width="1800" height="597"></div>
 </section>
 
 <div class="publico" aria-label="Para quem fazemos">
   <div class="publico-track">
-    <span>Transportadoras</span><span>Motoristas</span><span>Frota própria</span><span>Oficinas</span><span>Lojas de peças</span><span>Embarcadores</span><span>Gerenciamento de risco</span><span>Parceiros do caminhão</span>
-    <span>Transportadoras</span><span>Motoristas</span><span>Frota própria</span><span>Oficinas</span><span>Lojas de peças</span><span>Embarcadores</span><span>Gerenciamento de risco</span><span>Parceiros do caminhão</span>
+    <span>Transportadoras</span><span>Frota própria</span><span>Oficinas</span><span>Lojas de peças</span><span>Motoristas</span><span>Agro que transporta</span><span>Embarcadores</span>
+    <span>Transportadoras</span><span>Frota própria</span><span>Oficinas</span><span>Lojas de peças</span><span>Motoristas</span><span>Agro que transporta</span><span>Embarcadores</span>
   </div>
 </div>
 
-<!-- ECOSSISTEMA -->
-<section id="ecossistema" class="claro">
+<!-- NUMEROS -->
+<section class="claro" id="numeros">
   <div class="wrap">
-    <div class="eyebrow">O ecossistema</div>
-    <h2>Cada elo do caminhão <em>conectado.</em></h2>
+    <div class="nums">
+      <div class="num-card fade"><b>1</b><h3>lançamento só</h3><p>O dado entra uma vez e aparece em todos os módulos. Menos digitação, menos conferência, menos erro.</p></div>
+      <div class="num-card fade"><b>0</b><h3>planilha paralela</h3><p>Do pedido do frete ao recebimento, tudo no sistema, com histórico de quem fez e quando.</p></div>
+      <div class="num-card fade"><b>24 h</b><h3>no celular</h3><p>Avisos, aprovações e números da empresa no bolso, para o gestor, a equipe e o motorista.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ECOSSISTEMA -->
+<section id="setores" class="claro">
+  <div class="wrap">
+    <div class="eyebrow">Setores</div>
+    <h2>Um sistema para cada negócio <em>do caminhão.</em></h2>
     <p class="lead">O caminhão passa pela transportadora, pelo motorista, pela oficina e pela loja de peças. Hoje cada um usa uma planilha, um grupo de WhatsApp e um sistema que não conversa com o outro. Nós ligamos tudo.</p>
 
     <div class="eco-grid">
@@ -461,31 +522,6 @@
   </div>
 </section>
 
-<!-- TUDO LIGADO -->
-<section>
-  <div class="wrap liga">
-    <div class="orbita fade" aria-hidden="true">
-      <div class="anel"></div>
-      <div class="nucleo"><div>P2<small>UM LOGIN</small></div></div>
-      <div class="no" style="left:50%;top:8%">Transportadora</div>
-      <div class="no" style="left:90%;top:32%">Motorista</div>
-      <div class="no" style="left:86%;top:74%">Oficina</div>
-      <div class="no" style="left:50%;top:93%">Loja de peças</div>
-      <div class="no" style="left:13%;top:74%">Frota</div>
-      <div class="no" style="left:12%;top:32%">Embarcador</div>
-    </div>
-    <div>
-      <div class="eyebrow">Por que um ecossistema</div>
-      <h2>Um dado lançado uma vez <em>serve a todos.</em></h2>
-      <p class="lead">A placa que a transportadora cadastra é a mesma que a oficina atende e que a loja de peças consulta. O motorista entra uma vez e trabalha com várias empresas.</p>
-      <div class="pontos">
-        <div class="ponto"><b>1</b><div><strong>Cada empresa vê só o que é dela</strong><span>Dados isolados por empresa, com permissão por grupo e por pessoa.</span></div></div>
-        <div class="ponto"><b>2</b><div><strong>Comece pelo que mais dói</strong><span>Ligue um módulo agora e os outros quando quiser, sem nova implantação.</span></div></div>
-        <div class="ponto"><b>3</b><div><strong>Fala com o que você já usa</strong><span>Integra com ERP, rastreador, SEFAZ e ANTT sem trocar o que funciona.</span></div></div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <!-- PROBLEMAS -->
 <section class="claro" id="problemas">
@@ -505,6 +541,7 @@
     <div class="probs"><div class="prob fade"><b>1</b><div><h3><span>Operação</span>espalhada</h3><p>WhatsApp, planilha, e-mail e sistemas que não conversam. Retrabalho todo dia.</p></div></div><div class="prob fade"><b>2</b><div><h3><span>Risco</span>fiscal</h3><p>Documento emitido errado, manifesto esquecido e a multa chegando depois.</p></div></div><div class="prob fade"><b>3</b><div><h3><span>Operação</span>no escuro</h3><p>Ninguém sabe onde está o frete, o que falta receber nem quem está parado.</p></div></div><div class="prob fade"><b>4</b><div><h3><span>Cada um</span>do seu jeito</h3><p>Informação chega de formas diferentes e a conferência vira caça ao erro.</p></div></div><div class="prob fade"><b>5</b><div><h3><span>Dinheiro</span>escapando</h3><p>Frete feito, documento emitido e valor a receber não se encontram.</p></div></div><div class="prob fade"><b>6</b><div><h3><span>Crescer</span>dá medo</h3><p>Mais motoristas e subcontratados significam mais risco e mais gente para controlar.</p></div></div></div>
   </div>
 </section>
+
 
 <!-- SOLUCAO -->
 <section id="solucao">
@@ -538,26 +575,26 @@
   </div>
 </section>
 
+
 <!-- MODULOS -->
 <section id="modulos">
   <div class="wrap">
-    <div class="eyebrow">Plataforma P2 para transportadoras</div>
-    <h2>A transportadora inteira, <em>módulo a módulo.</em></h2>
-    <p class="lead">Cada módulo resolve um problema de um setor. As imagens abaixo são ilustrações.</p>
+    <div class="eyebrow">Módulos</div>
+    <h2>A empresa inteira, <em>módulo a módulo.</em></h2>
+    <p class="lead">Cada empresa liga os módulos de que precisa. Tudo na mesma base, com um login só. As imagens são ilustrações.</p>
 
     <div class="tabs" role="tablist">
-      <button class="tab ativo" data-m="op">Operação</button>
-      <button class="tab" data-m="em">Emissão</button>
-      <button class="tab" data-m="fi">Fiscal</button>
-      <button class="tab" data-m="fn">Financeiro</button>
-      <button class="tab" data-m="ge">Gestão</button>
-      <button class="tab" data-m="fr">P2 Frota</button>
-      <button class="tab" data-m="ia">Intranet e IA</button>
+      <button class="tab ativo" data-m="op" id="operacao-fretes">Operação e fretes</button>
+      <button class="tab" data-m="fn" id="financeiro-fiscal">Financeiro e fiscal</button>
+      <button class="tab" data-m="es" id="estoque-compras">Estoque e compras</button>
+      <button class="tab" data-m="fr" id="frota-oficina">Frota e oficina</button>
+      <button class="tab" data-m="pe" id="pessoas-equipes">Pessoas e equipes</button>
+      <button class="tab" data-m="ge" id="paineis-relatorios">Painéis e relatórios</button>
     </div>
 
     <div class="painel-mod ativo" id="m-op">
-      <div><div class="num">MÓDULO 01</div><h3>Operação</h3><p>O frete anda entre os setores com dono, prazo e histórico.</p>
-        <ul><li><strong>Gestão de fretes</strong><span>Cada frete com etapa, responsável e tempo em cada setor.</span></li><li><strong>Análise de risco sem retrabalho</strong><span>Aprovou, o frete segue sozinho para a próxima etapa.</span></li><li><strong>Mapa e portal do cliente</strong><span>Posição do rastreador e acesso do embarcador às cargas dele.</span></li></ul></div>
+      <div><div class="num">MÓDULO 01</div><h3>Operação e fretes</h3><p>O frete anda entre os setores com dono, prazo e histórico.</p>
+        <ul><li><strong>Gestão de fretes</strong><span>Cada frete com etapa, responsável e tempo em cada setor.</span></li><li><strong>Análise de risco sem retrabalho</strong><span>Aprovou, o frete segue sozinho para a próxima etapa.</span></li><li><strong>Mapa, rota e portal do cliente</strong><span>Rastreador, pedágio, piso ANTT e acesso do embarcador.</span></li></ul></div>
       <div class="mock"><div class="topo"><b>Frete 1024</b><span>Em viagem</span></div>
 <div class="trilha"><em class="ok"></em><div class="ok"></div><em class="ok"></em><div class="ok"></div><em class="ok"></em><div class="ok"></div><em class="agora"></em><div></div><em></em></div>
 <div class="rot"><span>Pedido</span><span>Contratação</span><span>Risco</span><span>Viagem</span><span>Entrega</span></div>
@@ -565,27 +602,9 @@
 <div class="lin"><div>Análise de risco<br><small>GR · 48 min</small></div><span class="pill">feito</span></div>
 <div class="lin"><div>Em viagem<br><small>Posição atualizada há 3 min</small></div><span class="pill lima">agora</span></div><div class="ilus">Ilustração</div></div>
     </div>
-    <div class="painel-mod" id="m-em">
-      <div><div class="num">MÓDULO 02</div><h3>Emissão</h3><p>Só sai CT-e do que está certo: o sistema confere antes.</p>
-        <ul><li><strong>Fila do que está pronto</strong><span>A Emissão vê só o que está pronto para emitir.</span></li><li><strong>Conferência automática</strong><span>GR válida, carta frete e piso ANTT antes do CT-e.</span></li><li><strong>Tempo medido</strong><span>Do GR aprovado ao CT-e, por pessoa e por dia.</span></li></ul></div>
-      <div class="mock"><div class="topo"><b>Conferência antes de emitir</b><span>Frete 1024</span></div>
-<div class="chk"><i>✓</i>Análise de risco válida até sexta</div>
-<div class="chk"><i>✓</i>Valor do motorista igual ao combinado</div>
-<div class="chk"><i>✓</i>Acima do piso mínimo da ANTT</div>
-<div class="chk"><i>✓</i>Dados do veículo e do motorista completos</div>
-<div class="btn-cel" style="margin-top:16px">Pronto para emitir</div><div class="ilus">Ilustração</div></div>
-    </div>
-    <div class="painel-mod" id="m-fi">
-      <div><div class="num">MÓDULO 03</div><h3>Fiscal</h3><p>Os problemas fiscais aparecem antes de virar multa ou prejuízo.</p>
-        <ul><li><strong>Alertas por urgência</strong><span>MDF-e rejeitado, em aberto, CT-e sem MDF-e.</span></li><li><strong>Contra CT-e conferido</strong><span>Subcontratada cobrou diferente? Vira cobrança.</span></li><li><strong>Impostos sob controle</strong><span>ICMS por estado e o que está em risco.</span></li></ul></div>
-      <div class="mock"><div class="topo"><b>Alertas de hoje</b><span>3 abertos</span></div>
-<div class="lin"><div>Manifesto rejeitado<br><small>Corrigir antes da saída do veículo</small></div><span class="pill alerta">urgente</span></div>
-<div class="lin"><div>Cobrança acima do combinado<br><small>Subcontratada · diferença de R$ 380</small></div><span class="pill medio">cobrar</span></div>
-<div class="lin"><div>Manifesto aberto há 6 dias<br><small>Encerrar para evitar bloqueio</small></div><span class="pill medio">atenção</span></div><div class="ilus">Ilustração</div></div>
-    </div>
     <div class="painel-mod" id="m-fn">
-      <div><div class="num">MÓDULO 04</div><h3>Financeiro</h3><p>Nenhum CT-e sem fatura, nenhuma fatura sem cobrança.</p>
-        <ul><li><strong>Contas a receber</strong><span>O que vence, o que venceu e o que entrou.</span></li><li><strong>Cobranças do dia</strong><span>Quem cobrar hoje e o que o cliente prometeu.</span></li><li><strong>Divergências</strong><span>CT-e sem fatura, juros, duplicidade.</span></li></ul></div>
+      <div><div class="num">MÓDULO 02</div><h3>Financeiro e fiscal</h3><p>Nenhum serviço sem fatura, nenhuma nota com erro passando batido.</p>
+        <ul><li><strong>Contas a pagar e receber</strong><span>Vencimentos, cobranças do dia e conciliação com o banco.</span></li><li><strong>Emissão conferida</strong><span>O sistema confere antes de emitir: risco, valores e piso ANTT.</span></li><li><strong>Alertas fiscais e DRE</strong><span>Manifesto esquecido, cobrança acima do combinado e resultado do mês.</span></li></ul></div>
       <div class="mock"><div class="topo"><b>A receber</b><span>Este mês</span></div>
 <div class="grande">R$ 412 mil</div>
 <div class="barra">Vence esta semana<div><i style="width:62%"></i></div></div>
@@ -593,50 +612,67 @@
 <div class="barra">Atrasado mais de 30 dias<div><i style="width:8%;background:#c2452a"></i></div></div>
 <div class="lin"><div>Serviço entregue sem fatura<br><small>Encontrado sozinho pelo sistema</small></div><span class="pill alerta">2</span></div><div class="ilus">Ilustração</div></div>
     </div>
-    <div class="painel-mod" id="m-ge">
-      <div><div class="num">MÓDULO 05</div><h3>Gestão</h3><p>A diretoria vê a empresa inteira sem pedir relatório.</p>
-        <ul><li><strong>Painel de gestão</strong><span>Fretes por etapa, parados e quem cobrar.</span></li><li><strong>Resumo da manhã</strong><span>As perguntas da diretoria respondidas toda manhã.</span></li><li><strong>Modo TV</strong><span>Os números na parede da sala, sempre atualizados.</span></li></ul></div>
-      <div class="mock"><div class="topo"><b>Bom dia, diretoria</b><span>Resumo das 8h</span></div>
-<div class="kpis"><div class="esc"><b>38</b><span>fretes andando</span></div><div><b>4</b><span>parados há mais de 1 dia</span></div><div><b>21%</b><span>margem do mês</span></div></div>
-<svg viewBox="0 0 300 80" style="width:100%;margin-top:16px" aria-hidden="true"><polyline fill="none" stroke="#0E2A2F" stroke-width="3" points="0,62 30,55 60,58 90,40 120,44 150,30 180,36 210,22 240,26 270,14 300,18"/><circle cx="300" cy="18" r="5" fill="#B8F04A" stroke="#0E2A2F" stroke-width="2"/></svg>
-<div class="lin"><div>Quem cobrar hoje<br><small>2 fretes parados no mesmo setor</small></div><span class="pill medio">ver</span></div><div class="ilus">Ilustração</div></div>
+    <div class="painel-mod" id="m-es">
+      <div><div class="num">MÓDULO 03</div><h3>Estoque e compras</h3><p>Peça certa, na hora certa, com o custo entrando na margem.</p>
+        <ul><li><strong>Cadastro de peças</strong><span>Saldo por local e estoque mínimo com aviso.</span></li><li><strong>Entrada pela nota</strong><span>A nota do fornecedor alimenta o estoque.</span></li><li><strong>Pedido de compra</strong><span>Da requisição ao recebimento, com aprovação.</span></li></ul></div>
+      <div class="mock"><div class="topo"><b>Estoque de peças</b><span>Oficina</span></div>
+<div class="lin"><div>Pastilha de freio · eixo dianteiro<br><small>Saldo 4 · mínimo 6</small></div><span class="pill alerta">comprar</span></div>
+<div class="lin"><div>Filtro de óleo<br><small>Saldo 18 · baixa automática pela OS</small></div><span class="pill">ok</span></div>
+<div class="lin"><div>Lona de freio<br><small>Entrada pela nota do fornecedor</small></div><span class="pill lima">chegou</span></div>
+<div class="lin"><div>Pedido de compra 112<br><small>Aguardando aprovação</small></div><span class="pill medio">aprovar</span></div><div class="ilus">Ilustração</div></div>
     </div>
     <div class="painel-mod" id="m-fr">
-      <div><div class="num">MÓDULO 06</div><h3>P2 Frota</h3><p>Frota própria sem manutenção vencida.</p>
-        <ul><li><strong>Manutenção com aviso</strong><span>Revisão, óleo, pneus e freios.</span></li><li><strong>Abastecimento no app</strong><span>O motorista informa km e litros.</span></li><li><strong>Custo por veículo</strong><span>Por oficina, por serviço e por mês.</span></li></ul></div>
+      <div><div class="num">MÓDULO 04</div><h3>Frota e oficina</h3><p>Caminhão rodando, manutenção no prazo e custo real por veículo.</p>
+        <ul><li><strong>Manutenção com aviso</strong><span>Revisão, óleo, pneus e freios.</span></li><li><strong>Ordem de serviço</strong><span>Orçamento aprovado pelo celular e histórico por placa.</span></li><li><strong>Abastecimento e custo por km</strong><span>Lançado pelo motorista, somado por veículo.</span></li></ul></div>
       <div class="mock"><div class="topo"><b>Cavalo 07</b><span>Frota própria</span></div>
 <div class="barra">Revisão: faltam 1.200 km<div><i style="width:88%;background:#d9a400"></i></div></div>
 <div class="barra">Troca de óleo: faltam 9.400 km<div><i style="width:35%"></i></div></div>
 <div class="barra">Pneus: faltam 21.000 km<div><i style="width:18%"></i></div></div>
 <div class="kpis" style="margin-top:16px"><div><b>2,4</b><span>km por litro</span></div><div><b>R$ 1,92</b><span>custo por km</span></div><div class="esc"><b>OK</b><span>documentos</span></div></div><div class="ilus">Ilustração</div></div>
     </div>
-    <div class="painel-mod" id="m-ia">
-      <div><div class="num">MÓDULO 07</div><h3>Intranet e IA</h3><p>A empresa conversa dentro dela, e a IA responde com os dados.</p>
-        <ul><li><strong>Intranet</strong><span>Mural, chamados, conversas por setor, RH e DP.</span></li><li><strong>Assistente de IA</strong><span>Pergunte em português; responde respeitando a permissão de cada um.</span></li><li><strong>Avisos no celular</strong><span>Cada setor recebe só o que é dele.</span></li></ul></div>
+    <div class="painel-mod" id="m-pe">
+      <div><div class="num">MÓDULO 05</div><h3>Pessoas e equipes</h3><p>A empresa conversa dentro dela, sem perder nada no WhatsApp.</p>
+        <ul><li><strong>Intranet</strong><span>Mural, avisos e conversas por setor.</span></li><li><strong>Chamados e RH</strong><span>Pedidos ao RH, à T.I e a cada setor, com prazo.</span></li><li><strong>Permissão por pessoa</strong><span>Cada um vê só o que é dele.</span></li></ul></div>
+      <div class="mock"><div class="topo"><b>Equipe</b><span>Hoje</span></div>
+<div class="kpis"><div class="esc"><b>5</b><span>chamados abertos</span></div><div><b>2</b><span>pedidos de RH</span></div><div><b>12</b><span>avisos lidos</span></div></div>
+<div class="lin"><div>Chamado · impressora da emissão<br><small>Para T.I · aberto há 20 min</small></div><span class="pill medio">em andamento</span></div>
+<div class="lin"><div>Férias de janeiro<br><small>RH · aguardando o gestor</small></div><span class="pill lima">aprovar</span></div><div class="ilus">Ilustração</div></div>
+    </div>
+    <div class="painel-mod" id="m-ge">
+      <div><div class="num">MÓDULO 06</div><h3>Painéis e relatórios</h3><p>A diretoria vê a empresa inteira sem pedir relatório.</p>
+        <ul><li><strong>Painel de gestão</strong><span>Fretes por etapa, parados e quem cobrar.</span></li><li><strong>Resumo da manhã</strong><span>As perguntas da diretoria respondidas todo dia cedo.</span></li><li><strong>Modo TV e exportação</strong><span>Os números na parede e em imagem ou PDF.</span></li></ul></div>
+      <div class="mock"><div class="topo"><b>Bom dia, diretoria</b><span>Resumo das 8h</span></div>
+<div class="kpis"><div class="esc"><b>38</b><span>fretes andando</span></div><div><b>4</b><span>parados há mais de 1 dia</span></div><div><b>21%</b><span>margem do mês</span></div></div>
+<svg viewBox="0 0 300 80" style="width:100%;margin-top:16px" aria-hidden="true"><polyline fill="none" stroke="#0E2A2F" stroke-width="3" points="0,62 30,55 60,58 90,40 120,44 150,30 180,36 210,22 240,26 270,14 300,18"/><circle cx="300" cy="18" r="5" fill="#B8F04A" stroke="#0E2A2F" stroke-width="2"/></svg>
+<div class="lin"><div>Quem cobrar hoje<br><small>2 fretes parados no mesmo setor</small></div><span class="pill medio">ver</span></div><div class="ilus">Ilustração</div></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- FUNCOES -->
+<section id="funcoes" class="claro">
+  <div class="wrap">
+    <div class="eyebrow">Funções</div>
+    <h2>O que vem junto <em>em todos os módulos.</em></h2>
+    <div class="func-ia" id="ia-whatsapp">
+      <div>
+        <div class="para2">IA e WhatsApp</div>
+        <h3>Pergunte em português. A IA responde com os seus números.</h3>
+        <p>Quantos fretes estão parados, quanto entra esta semana, qual caminhão está com revisão vencida. A IA responde no sistema e no WhatsApp, respeitando a permissão de cada pessoa, e manda o resumo do dia logo cedo.</p>
+        <ul class="ok"><li>Perguntas sobre os dados da empresa</li><li>Foto de nota ou recibo vira lançamento, depois de conferido</li><li>Resumo diário no WhatsApp do gestor</li></ul>
+      </div>
       <div class="mock"><div class="topo"><b>Assistente</b><span>Responde com os seus dados</span></div>
 <div class="balao eu">Quantos fretes estão parados no risco hoje?</div>
 <div class="balao ia">São 3. O mais antigo está há 5 horas aguardando referência do motorista. Quer que eu avise o responsável?</div>
 <div class="balao eu">Sim, avisa.</div>
 <div class="balao ia">Pronto. Avisei no chat do setor.</div><div class="ilus">Ilustração</div></div>
     </div>
-  </div>
-</section>
-
-<!-- FLUXO -->
-<section class="claro">
-  <div class="wrap">
-    <div class="eyebrow">Na prática</div>
-    <h2>Um frete, do pedido <em>ao recebimento.</em></h2>
-    <div class="fluxo">
-      <div class="etapa fade"><strong>Comercial</strong><span>Lança o frete</span></div>
-      <div class="etapa fade"><strong>Operacional</strong><span>Contrata o motorista</span></div>
-      <div class="etapa fade"><strong>GR</strong><span>Aprova a análise</span></div>
-      <div class="etapa fade"><strong>Emissão</strong><span>Confere e emite</span></div>
-      <div class="etapa fade"><strong>Em viagem</strong><span>Mapa e P2 Driver</span></div>
-      <div class="etapa fade"><strong>Fiscal</strong><span>Fecha o manifesto</span></div>
-      <div class="etapa fade"><strong>Financeiro</strong><span>Fatura e recebe</span></div>
+    <div class="func-grid">
+      <div class="func fade" id="acessos-integracao"><div class="para2">Acessos e integração</div><h3>Cada um vê o que é seu</h3><p>Permissão por grupo e por pessoa, auditoria de quem fez o quê e cada empresa no seu espaço. Conversa com o ERP, o rastreador, a SEFAZ e a ANTT sem trocar o que já funciona.</p></div>
+      <div class="func fade" id="implantacao"><div class="para2">Implantação</div><h3>Comece pelo que mais dói</h3><p>Conversa, primeiro módulo, importação das planilhas e treinamento da equipe. Os outros módulos entram quando fizer sentido, sem nova implantação.</p></div>
+      <div class="func fade"><div class="para2">Segurança</div><h3>Seus dados protegidos</h3><p>Backup diário, acesso com senha e celular lembrado, e nada apagado sem registro de quem, quando e por quê.</p></div>
     </div>
-    <div class="fluxo-nota fade"><b>Tudo registrado</b><span>Data, hora e quem fez, em cada passagem. O painel de gestão lê isso sozinho: quanto tempo em cada setor, o que está parado e quem cobrar.</span></div>
   </div>
 </section>
 
@@ -675,6 +711,21 @@
   </div>
 </section>
 
+
+<!-- FROTA EM FOTOS -->
+<section id="operacoes">
+  <div class="wrap">
+    <div class="eyebrow">Para toda operação</div>
+    <h2>Do toco ao bitrem, <em>do baú ao graneleiro.</em></h2>
+    <p class="lead">O sistema acompanha o tipo de veículo, a carga e a rota de cada operação.</p>
+    <div class="fotos">
+      <figure class="fade"><img loading="lazy" src="img/bau.webp" alt="Caminhão baú P2 LOG" width="1088" height="429"><figcaption>Baú</figcaption></figure>
+      <figure class="fade"><img loading="lazy" src="img/sider.webp" alt="Carreta sider P2 LOG" width="1140" height="398"><figcaption>Sider</figcaption></figure>
+      <figure class="fade"><img loading="lazy" src="img/toco.webp" alt="Caminhão toco P2 LOG" width="1101" height="372"><figcaption>Toco</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <!-- SOB MEDIDA -->
 <section id="sob-medida" style="background:var(--pet2)">
   <div class="wrap">
@@ -690,67 +741,19 @@
   </div>
 </section>
 
-<!-- SEGURANCA -->
-<section class="claro">
-  <div class="wrap">
-    <div class="eyebrow">Base de tudo</div>
-    <h2>Segurança e integração <em>em todos os módulos.</em></h2>
-    <div class="seg">
-      <div class="fade"><strong>Dados isolados</strong><span>Cada empresa no seu endereço, sem ver a outra.</span></div>
-      <div class="fade"><strong>Permissões</strong><span>Por grupo e por pessoa, tela a tela.</span></div>
-      <div class="fade"><strong>Auditoria</strong><span>Quem fez o quê e quando.</span></div>
-      <div class="fade"><strong>Backup diário</strong><span>Criptografado, com restauração testada.</span></div>
-      <div class="fade"><strong>Integra com o ERP</strong><span>ATUA · NStech e outros, sem trocar o que funciona.</span></div>
-      <div class="fade"><strong>Rastreador, rota e ANTT</strong><span>Posição, pedágio e piso mínimo do frete.</span></div>
-    </div>
-  </div>
-</section>
 
-<!-- CONSULTORIA -->
-<section>
-  <div class="wrap">
-    <div class="eyebrow">Também fazemos</div>
-    <h2>Consultoria de quem <em>vive a operação.</em></h2>
-    <p class="lead">Antes do sistema vem o processo. Ajudamos a arrumar a casa para a tecnologia dar resultado.</p>
-    <div class="consul">
-      <div class="fade"><h3>Diagnóstico</h3><p>Mapeamos processos, dados e gargalos da operação.</p></div>
-      <div class="fade"><h3>Mentoria para gestores</h3><p>Visão estratégica e decisão baseada em dados, 1:1.</p></div>
-      <div class="fade"><h3>Especialização ATUA</h3><p>Implantação, treinamento e rotinas fiscais e de CT-e.</p></div>
-      <div class="fade"><h3>Dashboards</h3><p>Indicadores que mostram o que importa, do Excel ao painel.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- COMO -->
-<section class="claro">
-  <div class="wrap">
-    <div class="eyebrow">Como trabalhamos</div>
-    <h2>Da conversa ao <em>sistema rodando.</em></h2>
-    <div class="passos">
-      <div class="passo fade"><div class="n">01</div><h3>Conversa</h3><p>Entendemos o seu negócio e onde ele perde tempo e dinheiro.</p></div>
-      <div class="passo fade"><div class="n">02</div><h3>Primeiro módulo</h3><p>Escolhemos juntos o que mais dói e começamos por ele.</p></div>
-      <div class="passo fade"><div class="n">03</div><h3>Implantação</h3><p>Ligamos ao que você já usa e treinamos a equipe.</p></div>
-      <div class="passo fade"><div class="n">04</div><h3>Evolução</h3><p>Acompanhamos os números e ligamos novos módulos quando fizer sentido.</p></div>
-    </div>
-  </div>
-</section>
-
-<!-- SOBRE -->
-<section id="sobre">
+<!-- QUEM SOMOS -->
+<section id="quem-somos">
   <div class="wrap sobre">
     <div class="citacao fade">
       <blockquote>O problema da maioria das transportadoras não é falta de carga, é falta de gestão. Com os dados certos, os resultados aparecem.</blockquote>
       <div class="autor"><div class="av">P</div><div><strong>Pablo Praun</strong><span>Fundador · P2 LOG Soluções</span></div></div>
     </div>
     <div>
-      <div class="eyebrow">Sobre a P2 LOG</div>
+      <div class="eyebrow">Quem somos</div>
       <h2>Tecnologia feita <em>dentro da operação.</em></h2>
-      <p class="lead">A P2 LOG nasceu da experiência prática dentro de uma das maiores transportadoras do Centro-Oeste. Cada tela resolveu um problema real de um setor e foi testada no dia a dia, com o vocabulário e a rotina de quem vive o transporte.</p>
-      <div class="numeros">
-        <div><b>8</b><span>módulos na plataforma</span></div>
-        <div><b>1</b><span>login para tudo</span></div>
-        <div><b>Rio Verde</b><span>Goiás, atuação nacional</span></div>
-      </div>
+      <p class="lead">A P2 LOG nasceu em Rio Verde, Goiás, da experiência prática dentro de uma das maiores transportadoras do Centro-Oeste. Cada tela resolveu um problema real e foi testada no dia a dia, com o vocabulário de quem vive o transporte.</p>
+      <p class="lead" style="margin-top:14px">Além do sistema, fazemos diagnóstico da operação, mentoria para gestores e implantação junto com a sua equipe.</p>
     </div>
   </div>
 </section>
@@ -761,6 +764,7 @@
     <a href="#contato" class="btn btn-pet">Fale conosco</a>
   </div>
 </div>
+
 
 <!-- CONTATO -->
 <section id="contato">
@@ -795,6 +799,8 @@
   </div>
 </section>
 
+
+<a href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20P2%20LOG%20e%20quero%20conhecer%20o%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="wa-float wa-link" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg><span>WhatsApp</span></a>
 <footer>
   <div class="wrap">
     <div class="rodape">
@@ -802,7 +808,7 @@
         <a href="#inicio" class="logo"><b>P<span>2</span> LOG</b><i></i><small>Soluções em Logística</small></a>
         <p>Ecossistema de sistemas para transportadoras, motoristas, frotas, oficinas e lojas de peças.</p>
       </div>
-      <div><h4>Ecossistema</h4><ul><li><a href="#modulos">Plataforma P2</a></li><li><a href="#driver">P2 Driver</a></li><li><a href="#ecossistema">P2 Frota</a></li><li><a href="#ecossistema">P2 Oficina</a></li><li><a href="#ecossistema">P2 Peças</a></li></ul></div>
+      <div><h4>Ecossistema</h4><ul><li><a href="#modulos">Plataforma P2</a></li><li><a href="#driver">P2 Driver</a></li><li><a href="#setores">P2 Frota</a></li><li><a href="#setores">P2 Oficina</a></li><li><a href="#setores">P2 Peças</a></li></ul></div>
       <div><h4>Contato</h4><ul><li><a href="https://wa.me/5562981189378" target="_blank" rel="noopener">WhatsApp (62) 9 8118-9378</a></li><li><a href="mailto:contato@p2log.com.br">contato@p2log.com.br</a></li><li>Rio Verde · GO</li></ul></div>
     </div>
     <div class="base">© 2026 P2 LOG Soluções LTDA · CNPJ 64.582.888/0001-09</div>
@@ -810,6 +816,7 @@
 </footer>
 
 <script>
+  const WA='5562981189378'; // número do WhatsApp comercial: trocar aqui e nos links wa.me
   const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}}),{threshold:.12});
   document.querySelectorAll('.fade').forEach(el=>io.observe(el));
   document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
@@ -817,7 +824,9 @@
     document.querySelectorAll('.painel-mod').forEach(x=>x.classList.remove('ativo'));
     t.classList.add('ativo');document.getElementById('m-'+t.dataset.m).classList.add('ativo');
   }));
-  document.querySelectorAll('#nav ul a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('aberto')));
+  document.querySelectorAll('#nav .menu a').forEach(a=>a.addEventListener('click',()=>document.getElementById('nav').classList.remove('aberto')));
+  function abaPorHash(){const h=location.hash.slice(1);if(!h)return;const t=document.getElementById(h);if(t&&t.classList.contains('tab'))t.click();}
+  window.addEventListener('hashchange',abaPorHash);abaPorHash();
   const rua=document.getElementById('rua');
   function pinos(){const svg=rua.ownerSVGElement,r=svg.getBoundingClientRect(),k=r.width/1200,L=rua.getTotalLength();
     document.querySelectorAll('.pino').forEach(p=>{const pt=rua.getPointAtLength(L*+p.dataset.f);p.style.left=(pt.x*k)+'px';p.style.top=(pt.y*k)+'px';});}
@@ -826,7 +835,7 @@
     ev.preventDefault();
     const v=id=>document.getElementById(id).value.trim();
     const txt='Olá, P2 LOG! Sou '+v('f-nome')+(v('f-emp')?' ('+v('f-emp')+')':'')+'.\nNegócio: '+v('f-tipo')+'\nProcuro: '+v('f-int')+(v('f-msg')?'\n\n'+v('f-msg'):'');
-    window.open('https://wa.me/5562981189378?text='+encodeURIComponent(txt),'_blank');
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(txt),'_blank');
     return false;
   }
 </script>
