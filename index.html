@@ -3,10 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>P2 LOG Soluções — Ecossistema de sistemas para transporte e caminhão</title>
-<meta name="description" content="A P2 LOG constrói sistemas para transportadoras, motoristas, oficinas, lojas de peças e todo o negócio que gira em torno do caminhão. Um ecossistema, módulo a módulo.">
-<meta property="og:title" content="P2 LOG Soluções — Tecnologia para tudo que roda sobre caminhão">
-<meta property="og:description" content="Transportadora, motorista, frota, oficina e loja de peças no mesmo ecossistema.">
+<title>P2 LOG | Sistema para transportadora e gestão de frota com IA</title>
+<meta name="description" content="Sistema de gestão para transportadoras e frotas: fretes, gestão de frota, controle de abastecimento, contas a pagar e receber, oficina e app do motorista. Automatizado, com IA e WhatsApp. Rio Verde, GO.">
+<link rel="canonical" href="https://p2log.com.br/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="P2 LOG Soluções">
+<meta property="og:url" content="https://p2log.com.br/">
+<meta property="og:title" content="P2 LOG | Sistema para transportadora e gestão de frota com IA">
+<meta property="og:description" content="Fretes, frota, abastecimento e financeiro num sistema só, automatizado, com IA e WhatsApp.">
+<meta property="og:image" content="https://p2log.com.br/img/og-p2log.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<script type="application/ld+json">{"@type": "Organization", "@id": "https://p2log.com.br/#empresa", "name": "P2 LOG Soluções", "legalName": "P2 LOG Soluções LTDA", "url": "https://p2log.com.br/", "logo": "https://p2log.com.br/img/logo-p2log.png", "email": "contato@p2log.com.br", "telephone": "+55-62-98118-9378", "taxID": "64.582.888/0001-09", "address": {"@type": "PostalAddress", "addressLocality": "Rio Verde", "addressRegion": "GO", "addressCountry": "BR"}, "areaServed": "BR", "@context": "https://schema.org"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "url": "https://p2log.com.br/", "name": "P2 LOG Soluções", "inLanguage": "pt-BR", "publisher": {"@id": "https://p2log.com.br/#empresa"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "P2 LOG", "applicationCategory": "BusinessApplication", "operatingSystem": "Web, Android, iOS", "description": "Sistema de gestão com IA para transportadoras e frotas: fretes, CT-e e MDF-e, gestão de frota, controle de abastecimento, contas a pagar e receber, estoque, oficina e app do motorista.", "featureList": ["Gestão de fretes", "Gestão de frota e manutenção", "Controle de abastecimento", "Contas a pagar e receber", "Controle de despesas por caminhão", "Estoque de peças e compras", "App do motorista P2 Driver", "IA e WhatsApp"], "provider": {"@id": "https://p2log.com.br/#empresa"}, "url": "https://p2log.com.br/"}</script>
 <meta name="theme-color" content="#0E2A2F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -401,6 +414,15 @@
     .orbita .no{font-size:12px;padding:6px 10px}
     .orbita .nucleo{font-size:22px}
   }
+  .mod-mais{display:inline-block;margin:18px 18px 0 0;color:var(--lima);font-weight:600;font-size:14px;text-decoration:none}
+  .mod-mais:hover{text-decoration:underline}
+  .sol-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin-top:40px}
+  .sol{background:#fff;border-radius:16px;padding:24px;text-decoration:none;border-top:4px solid var(--lima);transition:transform .15s}
+  .sol:hover{transform:translateY(-3px)}
+  .sol h3{font-size:24px;margin-bottom:8px}
+  .sol p{font-size:14px;color:var(--muted)}
+  @media(max-width:1000px){.sol-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:600px){.sol-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -440,7 +462,7 @@
   <div class="wrap hero2">
     <div class="eyebrow">ERP com IA para o transporte</div>
     <h1>O sistema de gestão de quem <em>vive de caminhão.</em></h1>
-    <p>Transportadora, frota própria, oficina, loja de peças e agro que transporta. Fretes, financeiro, fiscal, estoque e frota num sistema só, com IA e WhatsApp, feito no Brasil para a rotina do transporte.</p>
+    <p>Transportadora, frota própria, oficina, loja de peças e agro que transporta. Fretes, gestão de frota, abastecimento, contas a pagar e receber, fiscal e estoque num sistema só, automatizado, com IA e WhatsApp. Feito no Brasil para a rotina do transporte.</p>
     <div class="hero-acoes">
       <a href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20P2%20LOG%20e%20quero%20conhecer%20o%20sistema%20para%20a%20minha%20empresa." target="_blank" rel="noopener" class="btn btn-lima wa-link">Agendar uma demonstração</a>
       <a href="#modulos" class="btn btn-linha">Ver os módulos</a>
@@ -594,7 +616,7 @@
 
     <div class="painel-mod ativo" id="m-op">
       <div><div class="num">MÓDULO 01</div><h3>Operação e fretes</h3><p>O frete anda entre os setores com dono, prazo e histórico.</p>
-        <ul><li><strong>Gestão de fretes</strong><span>Cada frete com etapa, responsável e tempo em cada setor.</span></li><li><strong>Análise de risco sem retrabalho</strong><span>Aprovou, o frete segue sozinho para a próxima etapa.</span></li><li><strong>Mapa, rota e portal do cliente</strong><span>Rastreador, pedágio, piso ANTT e acesso do embarcador.</span></li></ul></div>
+        <ul><li><strong>Gestão de fretes</strong><span>Cada frete com etapa, responsável e tempo em cada setor.</span></li><li><strong>Análise de risco sem retrabalho</strong><span>Aprovou, o frete segue sozinho para a próxima etapa.</span></li><li><strong>Mapa, rota e portal do cliente</strong><span>Rastreador, pedágio, piso ANTT e acesso do embarcador.</span></li></ul><a class="mod-mais" href="/sistema-para-transportadora/">Sistema para transportadora →</a></div>
       <div class="mock"><div class="topo"><b>Frete 1024</b><span>Em viagem</span></div>
 <div class="trilha"><em class="ok"></em><div class="ok"></div><em class="ok"></em><div class="ok"></div><em class="ok"></em><div class="ok"></div><em class="agora"></em><div></div><em></em></div>
 <div class="rot"><span>Pedido</span><span>Contratação</span><span>Risco</span><span>Viagem</span><span>Entrega</span></div>
@@ -604,7 +626,7 @@
     </div>
     <div class="painel-mod" id="m-fn">
       <div><div class="num">MÓDULO 02</div><h3>Financeiro e fiscal</h3><p>Nenhum serviço sem fatura, nenhuma nota com erro passando batido.</p>
-        <ul><li><strong>Contas a pagar e receber</strong><span>Vencimentos, cobranças do dia e conciliação com o banco.</span></li><li><strong>Emissão conferida</strong><span>O sistema confere antes de emitir: risco, valores e piso ANTT.</span></li><li><strong>Alertas fiscais e DRE</strong><span>Manifesto esquecido, cobrança acima do combinado e resultado do mês.</span></li></ul></div>
+        <ul><li><strong>Contas a pagar e receber</strong><span>Vencimentos, cobranças do dia e conciliação com o banco.</span></li><li><strong>Emissão conferida</strong><span>O sistema confere antes de emitir: risco, valores e piso ANTT.</span></li><li><strong>Alertas fiscais e DRE</strong><span>Manifesto esquecido, cobrança acima do combinado e resultado do mês.</span></li></ul><a class="mod-mais" href="/contas-a-pagar-e-receber/">Contas a pagar e receber →</a></div>
       <div class="mock"><div class="topo"><b>A receber</b><span>Este mês</span></div>
 <div class="grande">R$ 412 mil</div>
 <div class="barra">Vence esta semana<div><i style="width:62%"></i></div></div>
@@ -623,7 +645,7 @@
     </div>
     <div class="painel-mod" id="m-fr">
       <div><div class="num">MÓDULO 04</div><h3>Frota e oficina</h3><p>Caminhão rodando, manutenção no prazo e custo real por veículo.</p>
-        <ul><li><strong>Manutenção com aviso</strong><span>Revisão, óleo, pneus e freios.</span></li><li><strong>Ordem de serviço</strong><span>Orçamento aprovado pelo celular e histórico por placa.</span></li><li><strong>Abastecimento e custo por km</strong><span>Lançado pelo motorista, somado por veículo.</span></li></ul></div>
+        <ul><li><strong>Manutenção com aviso</strong><span>Revisão, óleo, pneus e freios.</span></li><li><strong>Ordem de serviço</strong><span>Orçamento aprovado pelo celular e histórico por placa.</span></li><li><strong>Abastecimento e custo por km</strong><span>Lançado pelo motorista, somado por veículo.</span></li></ul><a class="mod-mais" href="/gestao-de-frota/">Gestão de frota →</a><a class="mod-mais" href="/controle-de-abastecimento/">Controle de abastecimento →</a></div>
       <div class="mock"><div class="topo"><b>Cavalo 07</b><span>Frota própria</span></div>
 <div class="barra">Revisão: faltam 1.200 km<div><i style="width:88%;background:#d9a400"></i></div></div>
 <div class="barra">Troca de óleo: faltam 9.400 km<div><i style="width:35%"></i></div></div>
@@ -670,7 +692,7 @@
     </div>
     <div class="func-grid">
       <div class="func fade" id="acessos-integracao"><div class="para2">Acessos e integração</div><h3>Cada um vê o que é seu</h3><p>Permissão por grupo e por pessoa, auditoria de quem fez o quê e cada empresa no seu espaço. Conversa com o ERP, o rastreador, a SEFAZ e a ANTT sem trocar o que já funciona.</p></div>
-      <div class="func fade" id="implantacao"><div class="para2">Implantação</div><h3>Comece pelo que mais dói</h3><p>Conversa, primeiro módulo, importação das planilhas e treinamento da equipe. Os outros módulos entram quando fizer sentido, sem nova implantação.</p></div>
+      <div class="func fade" id="implantacao"><div class="para2">Implantação</div><h3>Comece pelo que mais dói</h3><p>Conversa, primeiro módulo ligado às suas integrações e treinamento da equipe. Os cadastros que você já tem entram uma vez; dali em diante tudo é automático, sem planilha. Os outros módulos entram quando fizer sentido, sem nova implantação.</p></div>
       <div class="func fade"><div class="para2">Segurança</div><h3>Seus dados protegidos</h3><p>Backup diário, acesso com senha e celular lembrado, e nada apagado sem registro de quem, quando e por quê.</p></div>
     </div>
   </div>
@@ -743,6 +765,22 @@
 
 
 <!-- QUEM SOMOS -->
+<!-- SOLUCOES (páginas próprias, para o Google) -->
+<section id="solucoes" class="claro">
+  <div class="wrap">
+    <div class="eyebrow">Soluções</div>
+    <h2>O que você procura, <em>nós já fazemos.</em></h2>
+    <p class="lead">Cada solução tem a sua página com o passo a passo do que o sistema faz sozinho.</p>
+    <div class="sol-grid">
+      <a class="sol fade" href="/sistema-para-transportadora/"><h3>Sistema para transportadora</h3><p>Fretes, análise de risco, CT-e e MDF-e conferidos e rastreamento.</p></a>
+      <a class="sol fade" href="/gestao-de-frota/"><h3>Gestão de frota</h3><p>Manutenção com aviso, ordem de serviço, despesas e custo por km.</p></a>
+      <a class="sol fade" href="/controle-de-abastecimento/"><h3>Controle de abastecimento</h3><p>Lançado pelo motorista com foto, média de consumo e alerta.</p></a>
+      <a class="sol fade" href="/contas-a-pagar-e-receber/"><h3>Contas a pagar e receber</h3><p>Financeiro ligado ao frete, conciliação, despesas e DRE.</p></a>
+      <a class="sol fade" href="/app-do-motorista/"><h3>App do motorista</h3><p>P2 Driver gratuito: cargas, viagem, documentos e abastecimento.</p></a>
+    </div>
+  </div>
+</section>
+
 <section id="quem-somos">
   <div class="wrap sobre">
     <div class="citacao fade">
