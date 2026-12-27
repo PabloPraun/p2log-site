@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculadora de frete: quanto sobra? | P2 LOG Soluções</title>
+<meta name="description" content="Preencha o frete, os quilômetros, o diesel e as contas do mês e veja na hora se sobra dinheiro ou se dá prejuízo. Grátis, com planilha para baixar.">
+<link rel="canonical" href="https://p2log.com.br/calculadora-frete/">
+<meta property="og:title" content="Quanto sobra do frete?">
+<meta property="og:description" content="Calculadora grátis para motoristas e transportadoras, com planilha para baixar.">
+<meta property="og:url" content="https://p2log.com.br/calculadora-frete/">
+<meta name="theme-color" content="#0E2A2F">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--pet:#0E2A2F;--pet2:#163C42;--lima:#B8F04A;--off:#EAF2EF;--cinza:#9FBDB8;--muted:#4d6b68;--in:#E3F7B5;--bad:#B3261E}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--off);color:var(--pet);font:400 16px/1.5 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,legend,.big,.nums b,.logo b{font-family:"Barlow Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.05}
+h1,h2,legend{text-transform:uppercase}h1{font-size:clamp(40px,6vw,64px)}h2,legend{font-size:28px}
+.wrap{max-width:1180px;margin:auto;padding:0 max(16px,3vw)}
+.topo{background:var(--pet);color:var(--off)}
+.barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
+.logo{display:inline-flex;flex-direction:column;text-decoration:none;color:var(--off)}.logo b{font-size:30px;line-height:1;letter-spacing:.02em}.logo b span{color:var(--lima)}.logo i{height:2px;background:var(--lima);margin:3px 0}.logo small{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
+.intro{display:grid;gap:14px;padding:20px 0 30px}.intro p{color:var(--cinza);max-width:60ch}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+button,.bt{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:9px 16px;border:1.5px solid var(--cinza);border-radius:10px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button[aria-pressed=true]{background:var(--off);color:var(--pet);border-color:var(--off)}
+.lima{background:var(--lima);border-color:var(--lima);color:var(--pet)}
+:focus-visible{outline:3px solid #2b7cff;outline-offset:2px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;align-items:start;padding-block:30px}
+form{display:grid;gap:28px}fieldset{border:0;padding:0}legend{padding:0;margin-bottom:6px}
+.f{display:grid;grid-template-columns:minmax(0,1fr) 128px;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid #c9d8d4}
+.f label{line-height:1.25;font-weight:500}.f small{display:block;font-size:14px;color:var(--muted);font-weight:400}
+input{width:100%;height:46px;border:1.5px solid #9dbb63;border-radius:8px;background:var(--in);color:var(--pet);font:600 18px Inter,Arial,sans-serif;text-align:right;padding:0 10px}
+input[aria-invalid=true]{border:2px solid var(--bad)}
+.out{position:sticky;top:0;border-radius:14px;overflow:hidden;background:var(--pet);color:#fff}
+.res{padding:20px;background:var(--muted)}.res.good{background:var(--lima);color:var(--pet)}.res.bad{background:var(--bad)}
+.res p{font-weight:600}.big{font-size:clamp(52px,8vw,84px);font-variant-numeric:tabular-nums}
+.more{padding:18px 20px 22px;display:grid;gap:18px}
+.nums{display:grid;grid-template-columns:1fr 1fr;gap:14px}.nums b{display:block;font-size:30px}.nums span{font-size:14px;color:var(--cinza);line-height:1.25;display:block}
+.b{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;padding:5px 0;font-size:15px}.b b{font-variant-numeric:tabular-nums}
+.b i{grid-column:1/-1;height:7px;border-radius:2px;background:var(--cinza)}
+.sum{border-top:1px solid var(--cinza);margin-top:8px;padding-top:10px}.sum div{display:flex;justify-content:space-between;gap:10px;font-weight:600;padding:2px 0}
+.note{color:var(--muted);font-size:14px;padding-bottom:36px}.note p{max-width:75ch}.note a{color:inherit}
+.fim{background:var(--pet2);color:var(--off);padding:34px 0}.fim .wrap{display:grid;gap:14px;justify-items:start}.fim p{color:var(--cinza);max-width:60ch}.fim strong{color:var(--off)}
+.base{background:var(--pet);color:var(--cinza);font-size:13px;padding:18px 0}
+@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr);gap:20px;padding-top:16px}.out{display:contents}.res{position:sticky;top:0;z-index:2;order:-1;color:#fff;border-radius:10px;padding:10px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0 12px}.big{font-size:40px}.more{background:var(--pet);color:#fff;border-radius:14px}}
+</style>
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<div class="barra"><a href="/" class="logo" aria-label="P2 LOG, página inicial"><b>P<span>2</span> LOG</b><i></i><small>Soluções em Logística</small></a><a class="bt" href="/">Ir para o site</a></div>
+<div class="intro">
+<h1>Quanto sobra do frete?</h1>
+<p>Troque os números dos campos verdes pelos da sua viagem. O exemplo é uma carreta de 6 eixos de Belo Horizonte a Curitiba.</p>
+<div class="btns"><button type="button" id="ex-vazia">Exemplo: volta vazia</button><button type="button" id="ex-carregada">Exemplo: volta carregada</button><button type="button" id="limpar">Limpar tudo</button><a class="bt lima" href="quanto-sobra-do-frete.xlsx" download>Baixar a planilha</a></div>
+</div></div></header>
+<main>
+<div class="wrap grid">
+<form id="campos" autocomplete="off"></form>
+<section class="out" aria-label="Resultado">
+<div class="res" id="res" role="status"><p id="sit"></p><div class="big" id="val"></div></div>
+<div class="more">
+<div class="nums" id="nums"></div>
+<div><h2>Para onde vai o dinheiro</h2><div id="barras"></div><div class="sum" id="soma"></div></div>
+<div class="btns"><button type="button" id="copiar">Copiar o resultado</button> <a class="bt lima" href="quanto-sobra-do-frete.xlsx" download>Baixar a planilha</a></div>
+</div>
+</section>
+</div>
+<div class="wrap note"><p>Os valores do exemplo são ilustrativos. Referências: diesel S10 a R$ 7,05, média da <a href="https://agenciasertao.com/2026/12/18/preco-gasolina-brasil-19122026/">ANP de 13 a 19/12/2026</a>; manutenção de R$ 0,517 por km, da <a href="https://www.portalntc.org.br/wp-content/uploads/Nota-Tecnica-ANTT10379.2025.pdf">nota técnica da ANTT</a>. A conta é uma estimativa. O piso mínimo da ANTT é outra conta: consulte a tabela vigente. Impostos: confirme com o contador. O que você digita fica só no seu aparelho.</p></div>
+<section class="fim"><div class="wrap"><h2>Quer controlar todos os fretes?</h2><p>A P2 LOG tem sistemas para transportadoras, motoristas e frotas. <strong>Para entender e aprender mais sobre transporte, siga @p2logsolucoes.</strong></p><a class="bt lima" href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pela%20calculadora%20de%20frete%20do%20site%20da%20P2%20LOG." target="_blank" rel="noopener">Falar no WhatsApp</a></div></section>
+</main>
+<footer class="base"><div class="wrap">© 2026 P2 LOG Soluções LTDA · CNPJ 64.582.888/0001-09</div></footer>
+<script>
+{
+const G=[
+['O frete',[
+['ida','Frete da ida','R$',10000],
+['volta','Frete da volta','R$, zero se voltar vazio',0],
+['kmIda','Km da ida','',1000],
+['kmVolta','Km da volta','conte mesmo se voltar vazio',1000],
+['dias','Dias da viagem','com carga e descarga',5]]],
+['Os gastos da viagem',[
+['diesel','Preço do diesel','R$ por litro',7],
+['consIda','Km por litro na ida','',2],
+['consVolta','Km por litro na volta','',2.5],
+['arla','Arla 32','R$ na viagem, zero se não usa',160],
+['pneu','Pneus e manutenção','R$ por km',.8],
+['pedagio','Pedágio do seu bolso','R$, sem contar o vale-pedágio',280],
+['comida','Alimentação e pernoite','R$ por dia',100],
+['imposto','Impostos','% do frete',3],
+['outras','Outras despesas','R$, como chapa e estacionamento',0]]],
+['As contas do mês',[
+['parcela','Parcela do caminhão','R$ por mês',6000],
+['seguro','Seguro e rastreador','R$ por mês',1500],
+['ipva','IPVA e documentos','R$ do ano dividido por 12',500],
+['salario','Seu salário ou do motorista','R$ por mês',5000],
+['fixos','Outros custos fixos','R$ por mês',0],
+['trabalho','Dias de trabalho no mês','',25]]]];
+const F=G.flatMap(g=>g[1]),$=i=>document.getElementById(i),KEY='calc-frete-v1';
+const base=Object.fromEntries(F.map(f=>[f[0],f[3]]));
+const cheia={...base,volta:8500,consVolta:2,dias:6,arla:178,pedagio:0};
+$('campos').innerHTML=G.map(([t,fs])=>`<fieldset><legend>${t}</legend>${fs.map(([id,l,s])=>`<div class="f"><label for="${id}">${l}${s?`<small>${s}</small>`:''}</label><input id="${id}" type="text" inputmode="decimal" enterkeyhint="next"></div>`).join('')}</fieldset>`).join('');
+// Aceita 10.000 | 7,05 | 7.05 | 1.234,50
+const num=s=>{s=s.replace(/[R$\s%]/g,'');if(!s)return 0;
+ if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+ return /^\d*\.?\d*$/.test(s)&&s!=='.'?+s:NaN};
+const br=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const rs=(n,d=0)=>(Math.round(n*10**d)<0?'-':'')+'R$ '+br(Math.abs(n),d);
+const mostra=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:3});
+function conta(v){
+ const km=v.kmIda+v.kmVolta,frete=v.ida+v.volta;
+ const diesel=((v.kmIda&&v.consIda?v.kmIda/v.consIda:0)+(v.kmVolta&&v.consVolta?v.kmVolta/v.consVolta:0))*v.diesel;
+ const imp=frete*v.imposto/100;
+ const fixo=v.trabalho?(v.parcela+v.seguro+v.ipva+v.salario+v.fixos)/v.trabalho*v.dias:0;
+ const itens=[['Diesel',diesel],['Arla 32',v.arla],['Pneus e manutenção',km*v.pneu],['Pedágio do seu bolso',v.pedagio],['Alimentação e pernoite',v.dias*v.comida],['Impostos',imp],['Outras despesas',v.outras]];
+ const viagem=itens.reduce((a,i)=>a+i[1],0),total=viagem+fixo;
+ return{km,frete,itens,viagem,fixo,total,final:frete-total,minimo:v.imposto<100?Math.max(0,(total-imp)/(1-v.imposto/100)-v.volta):null};
+}
+function falta(v){
+ const ruim=F.find(f=>Number.isNaN(v[f[0]]));if(ruim)return['Confira o número em: '+ruim[1],ruim[0]];
+ if(v.imposto>=100)return['Confira a % de impostos','imposto'];
+ if(!(v.ida+v.volta))return['Preencha o valor do frete','ida'];
+ if(!(v.kmIda+v.kmVolta))return['Preencha os km','kmIda'];
+ for(const[i,c]of[['kmIda','consIda'],['kmVolta','consVolta']])if(v[i]&&!v[c])return['Preencha os km por litro',c];
+ for(const[c,t]of[['dias','os dias da viagem'],['diesel','o preço do diesel'],['trabalho','os dias de trabalho no mês']])if(!v[c])return['Preencha '+t,c];
+}
+const ler=()=>Object.fromEntries(F.map(f=>[f[0],num($(f[0]).value)]));
+let texto='';
+function calcula(){
+ const v=ler(),e=falta(v);
+ F.forEach(f=>$(f[0]).setAttribute('aria-invalid',!!e&&e[1]===f[0]));
+ for(const[b,x]of[['ex-vazia',base],['ex-carregada',cheia]])$(b).setAttribute('aria-pressed',F.every(f=>v[f[0]]===x[f[0]]));
+ $('copiar').disabled=!!e;
+ if(e){$('res').className='res';$('sit').textContent=e[0];$('val').textContent='...';$('nums').innerHTML=$('barras').innerHTML=$('soma').innerHTML='';return}
+ const r=conta(v),neg=Math.round(r.final)<0;
+ $('res').className='res '+(neg?'bad':'good');$('sit').textContent=neg?'Prejuízo':'Sobra para você';$('val').textContent=rs(Math.abs(r.final));
+ $('nums').innerHTML=[[rs(r.minimo),'frete mínimo da ida para empatar'],[rs(r.frete-r.viagem),'sobra antes das contas do mês'],[rs(r.frete/r.km,2),'o frete paga por km rodado'],[rs(r.total/r.km,2),'cada km rodado custa']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ const l=[...r.itens,['Contas do mês',r.fixo]],m=Math.max(...l.map(i=>i[1]),1);
+ $('barras').innerHTML=l.map(([a,n])=>`<div class="b"><span>${a}</span><b>${rs(n)}</b><i style="width:${n/m*100}%"></i></div>`).join('');
+ $('soma').innerHTML=[['Frete total',r.frete],['Gastos da viagem',r.viagem],['Custo total',r.total]].map(([a,n])=>`<div><span>${a}</span><span>${rs(n)}</span></div>`).join('');
+ texto=`Frete: ${rs(r.frete)}\nCusto total: ${rs(r.total)}\n${neg?'Prejuízo':'Sobra'}: ${rs(Math.abs(r.final))}\nFrete mínimo da ida para empatar: ${rs(r.minimo)}`;
+}
+const estado=()=>Object.fromEntries(F.map(f=>[f[0],$(f[0]).value]));
+const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado()))}catch{}};
+const poe=o=>{F.forEach(f=>{const x=o[f[0]];if(x!==undefined)$(f[0]).value=typeof x==='number'?mostra(x):x});calcula()};
+$('campos').addEventListener('input',()=>{calcula();guarda()});
+$('campos').addEventListener('focusin',e=>e.target.select?.());
+$('campos').addEventListener('focusout',e=>{const n=num(e.target.value);if(e.target.value.trim()&&!Number.isNaN(n)){e.target.value=mostra(n);guarda()}});
+$('campos').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const a=[...$('campos').querySelectorAll('input')];a[a.indexOf(e.target)+1]?.focus()}});
+$('campos').addEventListener('submit',e=>e.preventDefault());
+$('ex-vazia').onclick=()=>{poe(base);guarda()};
+$('ex-carregada').onclick=()=>{poe(cheia);guarda()};
+$('limpar').onclick=()=>{poe(Object.fromEntries(F.map(f=>[f[0],''])));guarda();$('ida').focus()};
+$('copiar').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(texto)}catch{ok=0}$('copiar').textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>$('copiar').textContent='Copiar o resultado',2000)};
+let salvo={};try{salvo=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+const inicia=d=>poe({...base,...salvo,...d});
+inicia({});
+}
+</script>
+</body>
+</html>
