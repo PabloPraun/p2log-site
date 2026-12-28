@@ -35,6 +35,10 @@ form{display:grid;gap:28px}fieldset{border:0;padding:0}legend{padding:0;margin-b
 .f label{line-height:1.25;font-weight:500}.f small{display:block;font-size:14px;color:var(--muted);font-weight:400}
 input{width:100%;height:46px;border:1.5px solid #9dbb63;border-radius:8px;background:var(--in);color:var(--pet);font:600 18px Inter,Arial,sans-serif;text-align:right;padding:0 10px}
 input[aria-invalid=true]{border:2px solid var(--bad)}
+.dica{color:var(--muted);font-size:15px;margin-bottom:10px}
+.t{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;padding:12px 0;border-bottom:1px solid #c9d8d4;align-items:end}.t label{font-size:14px;color:var(--muted)}
+.t .nome{grid-row:1;text-align:left;font-size:16px;background:none;border:0;border-bottom:1.5px dashed #9dbb63;border-radius:0;padding:0 2px;height:44px}.t .nome{grid-column:1/-1;padding-right:76px}.t .tira{grid-column:2;grid-row:1;justify-self:end;border:0;padding:9px 4px;color:var(--muted);text-decoration:underline}.t .tag{grid-column:1/-1;font-size:14px;color:var(--muted);min-height:21px}
+[hidden]{display:none!important}#mais{margin-top:14px;border-color:var(--pet)}
 .out{position:sticky;top:0;border-radius:14px;overflow:hidden;background:var(--pet);color:#fff}
 .res{padding:20px;background:var(--muted)}.res.good{background:var(--lima);color:var(--pet)}.res.bad{background:var(--bad)}
 .res p{font-weight:600}.big{font-size:clamp(52px,8vw,84px);font-variant-numeric:tabular-nums}
@@ -54,8 +58,8 @@ input[aria-invalid=true]{border:2px solid var(--bad)}
 <div class="barra"><a href="/" class="logo" aria-label="P2 LOG, página inicial"><b>P<span>2</span> LOG</b><i></i><small>Soluções em Logística</small></a><a class="bt" href="/">Ir para o site</a></div>
 <div class="intro">
 <h1>Quanto sobra do frete?</h1>
-<p>Troque os números dos campos verdes pelos da sua viagem. O exemplo é uma carreta de 6 eixos de Belo Horizonte a Curitiba.</p>
-<div class="btns"><button type="button" id="ex-vazia">Exemplo: volta vazia</button><button type="button" id="ex-carregada">Exemplo: volta carregada</button><button type="button" id="limpar">Limpar tudo</button><a class="bt lima" href="quanto-sobra-do-frete.xlsx" download>Baixar a planilha</a></div>
+<p>Troque os números dos campos verdes pelos da sua viagem. Pode ser só ida e volta ou vários fretes seguidos. Os exemplos são de uma carreta de 6 eixos.</p>
+<div class="btns"><button type="button" id="ex-vazia">Exemplo: volta vazia</button><button type="button" id="ex-giro">Exemplo: 4 fretes seguidos</button><button type="button" id="limpar">Limpar tudo</button><a class="bt lima" href="quanto-sobra-do-frete.xlsx" download>Baixar a planilha</a></div>
 </div></div></header>
 <main>
 <div class="wrap grid">
@@ -76,16 +80,11 @@ input[aria-invalid=true]{border:2px solid var(--bad)}
 <script>
 {
 const G=[
-['O frete',[
-['ida','Frete da ida','R$',10000],
-['volta','Frete da volta','R$, zero se voltar vazio',0],
-['kmIda','Km da ida','',1000],
-['kmVolta','Km da volta','conte mesmo se voltar vazio',1000],
-['dias','Dias da viagem','com carga e descarga',5]]],
 ['Os gastos da viagem',[
+['dias','Dias da viagem','com carga e descarga',5],
 ['diesel','Preço do diesel','R$ por litro',7],
-['consIda','Km por litro na ida','',2],
-['consVolta','Km por litro na volta','',2.5],
+['consCar','Km por litro carregado','',2],
+['consVaz','Km por litro vazio','',2.5],
 ['arla','Arla 32','R$ na viagem, zero se não usa',160],
 ['pneu','Pneus e manutenção','R$ por km',.8],
 ['pedagio','Pedágio do seu bolso','R$, sem contar o vale-pedágio',280],
@@ -99,10 +98,18 @@ const G=[
 ['salario','Seu salário ou do motorista','R$ por mês',5000],
 ['fixos','Outros custos fixos','R$ por mês',0],
 ['trabalho','Dias de trabalho no mês','',25]]]];
-const F=G.flatMap(g=>g[1]),$=i=>document.getElementById(i),KEY='calc-frete-v1';
-const base=Object.fromEntries(F.map(f=>[f[0],f[3]]));
-const cheia={...base,volta:8500,consVolta:2,dias:6,arla:178,pedagio:0};
-$('campos').innerHTML=G.map(([t,fs])=>`<fieldset><legend>${t}</legend>${fs.map(([id,l,s])=>`<div class="f"><label for="${id}">${l}${s?`<small>${s}</small>`:''}</label><input id="${id}" type="text" inputmode="decimal" enterkeyhint="next"></div>`).join('')}</fieldset>`).join('');
+const F=G.flatMap(g=>g[1]),$=i=>document.getElementById(i),KEY='calc-frete-v2',MAX=12;
+const base={...Object.fromEntries(F.map(f=>[f[0],f[3]])),t:[['Belo Horizonte a Curitiba',10000,1000],['Volta vazia',0,1000]]};
+const giro={...base,dias:10,arla:250,pedagio:0,t:[['Jataí a São Paulo',9000,970],['São Paulo a Belo Horizonte',5500,590],['Belo Horizonte a Goiânia',8000,890],['Goiânia a Jataí',3500,320],['Vazio entre os fretes',0,130]]};
+$('campos').innerHTML='<fieldset><legend>Os fretes</legend><p class="dica">Um trecho para cada frete, na ordem da viagem. Rodou vazio? Ponha os km e deixe o frete zero.</p><div id="trechos"></div><button type="button" id="mais">Adicionar outro frete</button></fieldset>'+G.map(([t,fs])=>`<fieldset><legend>${t}</legend>${fs.map(([id,l,s])=>`<div class="f"><label for="${id}">${l}${s?`<small>${s}</small>`:''}</label><input id="${id}" type="text" inputmode="decimal" enterkeyhint="next"></div>`).join('')}</fieldset>`).join('');
+const linhas=()=>[...$('trechos').children];
+function trecho(n='',f='',k=''){
+ const d=document.createElement('div');d.className='t';
+ d.innerHTML='<input class="nome" type="text" maxlength="60"><button type="button" class="tira">Tirar</button><label>Frete (R$)<input class="fr" type="text" inputmode="decimal" enterkeyhint="next"></label><label>Km<input class="km" type="text" inputmode="decimal" enterkeyhint="next"></label><p class="tag"></p>';
+ d.querySelector('.nome').value=n;d.querySelector('.fr').value=typeof f==='number'?mostra(f):f;d.querySelector('.km').value=typeof k==='number'?mostra(k):k;
+ $('trechos').append(d);
+}
+function numera(){const l=linhas();l.forEach((d,i)=>{const n='Trecho '+(i+1),x=d.querySelector('.nome');x.placeholder=n+': de onde para onde';x.setAttribute('aria-label',n+', de onde para onde (opcional)');const t=d.querySelector('.tira');t.hidden=l.length<2;t.setAttribute('aria-label','Tirar o '+n.toLowerCase())});$('mais').hidden=l.length>=MAX}
 // Aceita 10.000 | 7,05 | 7.05 | 1.234,50
 const num=s=>{s=s.replace(/[R$\s%]/g,'');if(!s)return 0;
  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
@@ -111,53 +118,65 @@ const br=(n,d=0)=>n.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFract
 const rs=(n,d=0)=>(Math.round(n*10**d)<0?'-':'')+'R$ '+br(Math.abs(n),d);
 const mostra=n=>n.toLocaleString('pt-BR',{maximumFractionDigits:3});
 function conta(v){
- const km=v.kmIda+v.kmVolta,frete=v.ida+v.volta;
- const diesel=((v.kmIda&&v.consIda?v.kmIda/v.consIda:0)+(v.kmVolta&&v.consVolta?v.kmVolta/v.consVolta:0))*v.diesel;
+ const soma=(l,i)=>l.reduce((a,x)=>a+x[i],0);
+ const km=soma(v.t,1),frete=soma(v.t,0),car=soma(v.t.filter(x=>x[0]>0),1),vaz=km-car;
+ const diesel=((car?car/v.consCar:0)+(vaz?vaz/v.consVaz:0))*v.diesel;
  const imp=frete*v.imposto/100;
- const fixo=v.trabalho?(v.parcela+v.seguro+v.ipva+v.salario+v.fixos)/v.trabalho*v.dias:0;
+ const fixo=(v.parcela+v.seguro+v.ipva+v.salario+v.fixos)/v.trabalho*v.dias;
  const itens=[['Diesel',diesel],['Arla 32',v.arla],['Pneus e manutenção',km*v.pneu],['Pedágio do seu bolso',v.pedagio],['Alimentação e pernoite',v.dias*v.comida],['Impostos',imp],['Outras despesas',v.outras]];
- const viagem=itens.reduce((a,i)=>a+i[1],0),total=viagem+fixo;
- return{km,frete,itens,viagem,fixo,total,final:frete-total,minimo:v.imposto<100?Math.max(0,(total-imp)/(1-v.imposto/100)-v.volta):null};
+ const viagem=soma(itens,1),total=viagem+fixo;
+ return{km,vaz,frete,itens,viagem,fixo,total,final:frete-total,minimo:(total-imp)/(1-v.imposto/100)};
 }
+// Devolve [mensagem, campo] do primeiro problema
 function falta(v){
- const ruim=F.find(f=>Number.isNaN(v[f[0]]));if(ruim)return['Confira o número em: '+ruim[1],ruim[0]];
- if(v.imposto>=100)return['Confira a % de impostos','imposto'];
- if(!(v.ida+v.volta))return['Preencha o valor do frete','ida'];
- if(!(v.kmIda+v.kmVolta))return['Preencha os km','kmIda'];
- for(const[i,c]of[['kmIda','consIda'],['kmVolta','consVolta']])if(v[i]&&!v[c])return['Preencha os km por litro',c];
- for(const[c,t]of[['dias','os dias da viagem'],['diesel','o preço do diesel'],['trabalho','os dias de trabalho no mês']])if(!v[c])return['Preencha '+t,c];
+ const L=linhas(),c=(i,q)=>L[i].querySelector(q);
+ for(const[i,x]of v.t.entries()){
+  if(Number.isNaN(x[0]))return['Confira o frete do trecho '+(i+1),c(i,'.fr')];
+  if(Number.isNaN(x[1]))return['Confira os km do trecho '+(i+1),c(i,'.km')];
+  if(x[0]&&!x[1])return['Preencha os km do trecho '+(i+1),c(i,'.km')];
+ }
+ const ruim=F.find(f=>Number.isNaN(v[f[0]]));if(ruim)return['Confira o número em: '+ruim[1],$(ruim[0])];
+ if(v.imposto>=100)return['Confira a % de impostos',$('imposto')];
+ if(!v.t.some(x=>x[0]))return['Preencha o valor do frete',c(0,'.fr')];
+ if(v.t.some(x=>x[0])&&!v.consCar)return['Preencha os km por litro carregado',$('consCar')];
+ if(v.t.some(x=>!x[0]&&x[1])&&!v.consVaz)return['Preencha os km por litro vazio',$('consVaz')];
+ for(const[k,t]of[['dias','os dias da viagem'],['diesel','o preço do diesel'],['trabalho','os dias de trabalho no mês']])if(!v[k])return['Preencha '+t,$(k)];
 }
-const ler=()=>Object.fromEntries(F.map(f=>[f[0],num($(f[0]).value)]));
+const ler=()=>({...Object.fromEntries(F.map(f=>[f[0],num($(f[0]).value)])),t:linhas().map(d=>[num(d.querySelector('.fr').value),num(d.querySelector('.km').value)])});
+const igual=(v,x)=>F.every(f=>v[f[0]]===x[f[0]])&&v.t.length===x.t.length&&v.t.every((y,i)=>y[0]===x.t[i][1]&&y[1]===x.t[i][2]);
 let texto='';
 function calcula(){
  const v=ler(),e=falta(v);
- F.forEach(f=>$(f[0]).setAttribute('aria-invalid',!!e&&e[1]===f[0]));
- for(const[b,x]of[['ex-vazia',base],['ex-carregada',cheia]])$(b).setAttribute('aria-pressed',F.every(f=>v[f[0]]===x[f[0]]));
+ $('campos').querySelectorAll('input:not(.nome)').forEach(i=>i.setAttribute('aria-invalid',!!e&&e[1]===i));
+ linhas().forEach((d,i)=>{const[f,k]=v.t[i];d.querySelector('.tag').textContent=k>0?(f>0?`Carregado, ${rs(f/k,2)} por km`:f===0?'Vazio':''):''});
+ for(const[b,x]of[['ex-vazia',base],['ex-giro',giro]])$(b).setAttribute('aria-pressed',igual(v,x));
  $('copiar').disabled=!!e;
  if(e){$('res').className='res';$('sit').textContent=e[0];$('val').textContent='...';$('nums').innerHTML=$('barras').innerHTML=$('soma').innerHTML='';return}
  const r=conta(v),neg=Math.round(r.final)<0;
  $('res').className='res '+(neg?'bad':'good');$('sit').textContent=neg?'Prejuízo':'Sobra para você';$('val').textContent=rs(Math.abs(r.final));
- $('nums').innerHTML=[[rs(r.minimo),'frete mínimo da ida para empatar'],[rs(r.frete-r.viagem),'sobra antes das contas do mês'],[rs(r.frete/r.km,2),'o frete paga por km rodado'],[rs(r.total/r.km,2),'cada km rodado custa']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
+ $('nums').innerHTML=[[rs(r.minimo),'os fretes precisam somar para empatar'],[rs(r.frete-r.viagem),'sobra antes das contas do mês'],[rs(r.frete/r.km,2),'o frete paga por km rodado'],[rs(r.total/r.km,2),'cada km rodado custa']].map(([a,b])=>`<div><b>${a}</b><span>${b}</span></div>`).join('');
  const l=[...r.itens,['Contas do mês',r.fixo]],m=Math.max(...l.map(i=>i[1]),1);
  $('barras').innerHTML=l.map(([a,n])=>`<div class="b"><span>${a}</span><b>${rs(n)}</b><i style="width:${n/m*100}%"></i></div>`).join('');
- $('soma').innerHTML=[['Frete total',r.frete],['Gastos da viagem',r.viagem],['Custo total',r.total]].map(([a,n])=>`<div><span>${a}</span><span>${rs(n)}</span></div>`).join('');
- texto=`Frete: ${rs(r.frete)}\nCusto total: ${rs(r.total)}\n${neg?'Prejuízo':'Sobra'}: ${rs(Math.abs(r.final))}\nFrete mínimo da ida para empatar: ${rs(r.minimo)}`;
+ $('soma').innerHTML=[['Fretes somados',r.frete],['Gastos da viagem',r.viagem],['Custo total',r.total]].map(([a,n])=>`<div><span>${a}</span><span>${rs(n)}</span></div>`).join('');
+ texto=`Fretes: ${rs(r.frete)}\nKm rodados: ${br(r.km)} (${br(r.vaz)} vazio)\nCusto total: ${rs(r.total)}\n${neg?'Prejuízo':'Sobra'}: ${rs(Math.abs(r.final))}\nPara empatar, os fretes precisam somar: ${rs(r.minimo)}`;
 }
-const estado=()=>Object.fromEntries(F.map(f=>[f[0],$(f[0]).value]));
+const estado=()=>({...Object.fromEntries(F.map(f=>[f[0],$(f[0]).value])),t:linhas().map(d=>['.nome','.fr','.km'].map(q=>d.querySelector(q).value))});
 const guarda=()=>{try{localStorage.setItem(KEY,JSON.stringify(estado()))}catch{}};
-const poe=o=>{F.forEach(f=>{const x=o[f[0]];if(x!==undefined)$(f[0]).value=typeof x==='number'?mostra(x):x});calcula()};
+const poe=o=>{F.forEach(f=>{const x=o[f[0]];if(x!==undefined)$(f[0]).value=typeof x==='number'?mostra(x):x});$('trechos').textContent='';o.t.forEach(x=>trecho(...x));numera();calcula()};
 $('campos').addEventListener('input',()=>{calcula();guarda()});
+$('mais').onclick=()=>{trecho();numera();calcula();guarda();linhas().at(-1).querySelector('.fr').focus()};
+$('trechos').addEventListener('click',e=>{const b=e.target.closest('.tira');if(!b)return;b.closest('.t').remove();numera();calcula();guarda();$('mais').focus()});
 $('campos').addEventListener('focusin',e=>e.target.select?.());
-$('campos').addEventListener('focusout',e=>{const n=num(e.target.value);if(e.target.value.trim()&&!Number.isNaN(n)){e.target.value=mostra(n);guarda()}});
-$('campos').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();const a=[...$('campos').querySelectorAll('input')];a[a.indexOf(e.target)+1]?.focus()}});
+$('campos').addEventListener('focusout',e=>{if(!e.target.matches('input:not(.nome)'))return;const n=num(e.target.value);if(e.target.value.trim()&&!Number.isNaN(n)){e.target.value=mostra(n);guarda()}});
+$('campos').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input')){e.preventDefault();const a=[...$('campos').querySelectorAll('input')];a[a.indexOf(e.target)+1]?.focus()}});
 $('campos').addEventListener('submit',e=>e.preventDefault());
 $('ex-vazia').onclick=()=>{poe(base);guarda()};
-$('ex-carregada').onclick=()=>{poe(cheia);guarda()};
-$('limpar').onclick=()=>{poe(Object.fromEntries(F.map(f=>[f[0],''])));guarda();$('ida').focus()};
+$('ex-giro').onclick=()=>{poe(giro);guarda()};
+$('limpar').onclick=()=>{poe({...Object.fromEntries(F.map(f=>[f[0],''])),t:[['','',''],['','','']]});guarda();linhas()[0].querySelector('.fr').focus()};
 $('copiar').onclick=async()=>{let ok=1;try{await navigator.clipboard.writeText(texto)}catch{ok=0}$('copiar').textContent=ok?'Copiado':'Não deu para copiar';setTimeout(()=>$('copiar').textContent='Copiar o resultado',2000)};
 let salvo={};try{salvo=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
-const inicia=d=>poe({...base,...salvo,...d});
-inicia({});
+if(!Array.isArray(salvo.t)||!salvo.t.length||!salvo.t.every(Array.isArray))delete salvo.t;
+poe({...base,...salvo});
 }
 </script>
 </body>
