@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Calculadora de frete: quanto sobra? | P2 LOG Soluções</title>
+<title>Área do motorista: quanto sobra do frete? | P2 LOG Soluções</title>
 <meta name="description" content="Preencha o frete, os quilômetros, o diesel e as contas do mês e veja na hora se sobra dinheiro ou se dá prejuízo. Grátis, com planilha para baixar.">
-<link rel="canonical" href="https://p2log.com.br/calculadora-frete/">
+<link rel="canonical" href="https://p2log.com.br/motorista/">
 <meta property="og:title" content="Quanto sobra do frete?">
 <meta property="og:description" content="Calculadora grátis para motoristas e transportadoras, com planilha para baixar.">
-<meta property="og:url" content="https://p2log.com.br/calculadora-frete/">
+<meta property="og:url" content="https://p2log.com.br/motorista/">
 <meta name="theme-color" content="#0E2A2F">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,6 +24,7 @@ h1,h2,legend{text-transform:uppercase}h1{font-size:clamp(40px,6vw,64px)}h2,legen
 .barra{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 0}
 .logo{display:inline-flex;flex-direction:column;text-decoration:none;color:var(--off)}.logo b{font-size:30px;line-height:1;letter-spacing:.02em}.logo b span{color:var(--lima)}.logo i{height:2px;background:var(--lima);margin:3px 0}.logo small{font-size:8px;letter-spacing:.2em;text-transform:uppercase;color:var(--cinza)}
 .intro{display:grid;gap:14px;padding:20px 0 30px}.intro p{color:var(--cinza);max-width:60ch}
+.intro .area{color:var(--lima);font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:8px}
 button,.bt{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:9px 16px;border:1.5px solid var(--cinza);border-radius:10px;background:none;color:inherit;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 button[aria-pressed=true]{background:var(--off);color:var(--pet);border-color:var(--off)}
@@ -57,6 +58,7 @@ input[aria-invalid=true]{border:2px solid var(--bad)}
 <header class="topo"><div class="wrap">
 <div class="barra"><a href="/" class="logo" aria-label="P2 LOG, página inicial"><b>P<span>2</span> LOG</b><i></i><small>Soluções em Logística</small></a><a class="bt" href="/">Ir para o site</a></div>
 <div class="intro">
+<p class="area">Área do motorista</p>
 <h1>Quanto sobra do frete?</h1>
 <p>Troque os números dos campos verdes pelos da sua viagem. Pode ser só ida e volta ou vários fretes seguidos. Os exemplos são de uma carreta de 6 eixos.</p>
 <div class="btns"><button type="button" id="ex-vazia">Exemplo: volta vazia</button><button type="button" id="ex-giro">Exemplo: 4 fretes seguidos</button><button type="button" id="limpar">Limpar tudo</button><a class="bt lima" href="quanto-sobra-do-frete.xlsx" download>Baixar a planilha</a></div>
@@ -74,7 +76,7 @@ input[aria-invalid=true]{border:2px solid var(--bad)}
 </section>
 </div>
 <div class="wrap note"><p>Os valores do exemplo são ilustrativos. Referências: diesel S10 a R$ 7,05, média da <a href="https://agenciasertao.com/2026/12/18/preco-gasolina-brasil-19122026/">ANP de 13 a 19/12/2026</a>; manutenção de R$ 0,517 por km, da <a href="https://www.portalntc.org.br/wp-content/uploads/Nota-Tecnica-ANTT10379.2025.pdf">nota técnica da ANTT</a>. A conta é uma estimativa. O piso mínimo da ANTT é outra conta: consulte a tabela vigente. Impostos: confirme com o contador. O que você digita fica só no seu aparelho.</p></div>
-<section class="fim"><div class="wrap"><h2>Quer controlar todos os fretes?</h2><p>A P2 LOG tem sistemas para transportadoras, motoristas e frotas. <strong>Para entender e aprender mais sobre transporte, siga @p2logsolucoes.</strong></p><a class="bt lima" href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pela%20calculadora%20de%20frete%20do%20site%20da%20P2%20LOG." target="_blank" rel="noopener">Falar no WhatsApp</a></div></section>
+<section class="fim"><div class="wrap"><h2>P2 Driver, o app do motorista</h2><p>Fretes perto de você, viagem passo a passo e conversa registrada com a empresa. Gratuito para o motorista.</p><div class="btns"><a class="bt lima" href="https://wa.me/5562981189378?text=Ol%C3%A1%21%20Vim%20pela%20%C3%A1rea%20do%20motorista%20do%20site%20e%20quero%20conhecer%20o%20P2%20Driver." target="_blank" rel="noopener">Quero conhecer o P2 Driver</a><a class="bt" href="/#driver">Ver como funciona</a></div><p><strong>Para entender e aprender mais sobre transporte, siga @p2logsolucoes.</strong></p></div></section>
 </main>
 <footer class="base"><div class="wrap">© 2026 P2 LOG Soluções LTDA · CNPJ 64.582.888/0001-09</div></footer>
 <script>
