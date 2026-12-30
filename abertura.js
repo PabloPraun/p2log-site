@@ -213,7 +213,11 @@ else Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]).then
   try{
     prepara();
     if(interna||scrollY>40||location.hash.length>1){raiz.classList.remove('ab-espera');
-      document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}); // a fonte muda a altura da página: acerta o ponto
+      // as fontes mudam a altura da página: acerta o ponto do link até a pessoa rolar
+      let mexeu=false;['wheel','touchstart','keydown','pointerdown'].forEach(e=>addEventListener(e,()=>mexeu=true,{once:true,passive:true}));
+      const acerta=()=>{if(!mexeu&&location.hash.length>1)document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'})};
+      acerta();document.fonts.ready.then(acerta);document.fonts.addEventListener('loadingdone',acerta);addEventListener('load',acerta);
+      setTimeout(()=>raiz.style.scrollBehavior='',3000);
       liga();
       const vez=++volta;let i=null;const p=a=>{if(vez!==volta)return;i??=a;historia(Math.min(TH,(a-i)/1000));if(a-i<TH*1000)requestAnimationFrame(p)};requestAnimationFrame(p)}
     else inicia();
