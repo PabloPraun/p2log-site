@@ -402,7 +402,7 @@
     .orbita .nucleo{font-size:22px}
   }
 </style>
-<link rel="stylesheet" href="/abertura.css?v=2">
+<link rel="stylesheet" href="/abertura.css?v=3">
 <script>document.documentElement.classList.add("ab-espera");setTimeout(()=>document.documentElement.classList.remove("ab-espera"),2500)</script>
 </head>
 <body>
@@ -425,6 +425,7 @@
       <li class="sub"><a href="#funcoes">Funções</a>
         <ul>
           <li><a href="#ia-whatsapp">IA e WhatsApp</a></li>
+          <li><a href="#consulta-clientes">Consulta de clientes</a></li>
           <li><a href="#acessos-integracao">Acessos e integração</a></li>
           <li><a href="#implantacao">Implantação</a></li>
           <li><a href="#setores">Setores</a></li>
@@ -680,6 +681,24 @@
 <div class="balao eu">Sim, avisa.</div>
 <div class="balao ia">Pronto. Avisei no chat do setor.</div><div class="ilus">Ilustração</div></div>
     </div>
+    <div class="func-ia consulta" id="consulta-clientes">
+      <div class="mock" role="img" aria-label="Ilustração: consulta de um cliente pelo CNPJ, com cadastro, certidão, crédito e histórico conferidos e um limite sugerido.">
+        <div class="topo"><b>Consulta de cliente</b><span>Pelo CNPJ</span></div>
+        <div class="con-campo"><small>CNPJ da empresa</small><b class="con-cnpj">00.000.000/0001-00</b></div>
+        <div class="con-lin"><i>✓</i><div>Cadastro na Receita<small>Ativa, aberta há 9 anos</small></div></div>
+        <div class="con-lin"><i>✓</i><div>Situação fiscal<small>Inscrição ativa, certidão sem débito</small></div></div>
+        <div class="con-lin"><i>✓</i><div>Crédito<small>Risco baixo, sem protesto</small></div></div>
+        <div class="con-lin"><i>✓</i><div>Histórico com você<small>Nada vencido</small></div></div>
+        <div class="con-res"><div><small>Resultado</small><b>Pode seguir</b></div><div><small>Limite sugerido</small><b>R$ 45 mil</b></div></div>
+        <div class="con-ilus">Ilustração, com dados inventados</div>
+      </div>
+      <div>
+        <div class="para2">Consulta de clientes</div>
+        <h3>Consulte o cliente antes de dar prazo.</h3>
+        <p>Digite o CNPJ e veja numa tela só o cadastro na Receita, a situação fiscal, o crédito e o histórico de pagamento com a sua empresa. O sistema sugere um limite e mostra a conta. A decisão continua sendo sua.</p>
+        <ul class="ok"><li>Score, protestos, dívidas e recuperação judicial</li><li>Limite calculado pelo faturamento previsto e pelo prazo</li><li>Consulta de crédito paga só depois da sua confirmação</li></ul>
+      </div>
+    </div>
     <div class="func-grid">
       <div class="func fade" id="acessos-integracao"><div class="para2">Acessos e integração</div><h3>Cada um vê o que é seu</h3><p>Permissão por grupo e por pessoa, auditoria de quem fez o quê e cada empresa no seu espaço. Conversa com o ERP, o rastreador, a SEFAZ e a ANTT sem trocar o que já funciona.</p></div>
       <div class="func fade" id="implantacao"><div class="para2">Implantação</div><h3>Comece pelo que mais dói</h3><p>Conversa, primeiro módulo, importação das planilhas e treinamento da equipe. Os outros módulos entram quando fizer sentido, sem nova implantação.</p></div>
@@ -851,6 +870,6 @@
     return false;
   }
 </script>
-<script src="/abertura.js?v=2"></script>
+<script src="/abertura.js?v=3"></script>
 </body>
 </html>
