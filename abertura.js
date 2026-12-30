@@ -2,7 +2,9 @@
    Tudo é função do tempo t (segundos): quadro(t) desenha a montagem, historia(t) move o caminhão no mapa.
    Os cursores não têm trajeto escrito à mão: cada um segue as peças que ele carrega. */
 {
-const CFG={sempre:false,botaoDeNovo:false}; // só na 1ª visita; para testar: sempre:true
+const CFG={botaoDeNovo:false}; // a abertura roda toda vez que o site abre
+// só não roda ao voltar de outra página do próprio site (ex.: /motorista/), nem com link direto para uma seção
+const nav0=performance.getEntriesByType('navigation')[0]?.type,interna=nav0==='back_forward'||(nav0!=='reload'&&document.referrer.startsWith(location.origin+'/'));
 const FIM=4.4,raiz=document.documentElement,$=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
 const lim=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),mix=(a,b,k)=>a+(b-a)*k;
 const sai=k=>1-(1-k)**3,vai=k=>k<.5?4*k**3:1-(-2*k+2)**3/2;
@@ -115,10 +117,11 @@ function monta(){
 }
 
 /* ---------- relógio ---------- */
+if(!interna&&location.hash.length<2)history.scrollRestoration='manual'; // ao recarregar, começa do topo
 let ab=null,tH=-1;
 const eventos=['wheel','touchmove','keydown','resize'];
 function encerra(){if(!ab)return;ab.fim();ab=null;tH=0;eventos.forEach(e=>removeEventListener(e,encerra));
-  try{localStorage.setItem('p2log-abertura','1')}catch(e){}
+  liga();
   if(CFG.botaoDeNovo&&!$('.ab-denovo')){const b=document.createElement('button');b.type='button';b.className='ab-denovo';b.textContent='Ver de novo';b.onclick=()=>{b.remove();scrollTo({top:0,behavior:'instant'});inicia()};document.body.append(b)}}
 function desenha(t){if(ab){if(t<FIM){ab.quadro(t);return}encerra()}historia(Math.min(TH,t-FIM))}
 function inicia(){
@@ -131,12 +134,84 @@ function inicia(){
     desenha(t);if(t<FIM+TH)requestAnimationFrame(passo)};
   requestAnimationFrame(passo);
 }
-let vista=false;try{vista=!!localStorage.getItem('p2log-abertura')}catch(e){}
-const pronto=()=>{raiz.classList.remove('ab-espera');historia(TH)};
+
+/* ---------- as seções se montam ao descer a tela ----------
+   Cada peça espera escondida (.mt). Ao entrar na tela, as que chegam juntas são carregadas por um cursor. */
+const CORES={'Operação':['#B8F04A','#0E2A2F'],IA:['#FFFFFF','#0E2A2F'],Frota:['#FF8A3D','#2b1200'],Financeiro:['#8FD3FF','#06283b'],Motorista:['#FFD84D','#2e2500'],Fiscal:['#9FBDB8','#0E2A2F'],Oficina:['#FF8A3D','#2b1200']};
+const GRUPOS=[['.num-card','Operação'],['.eco','Frota','Oficina'],['.prob','Fiscal','Operação'],['.sol','Operação','Financeiro'],['.note','IA'],['.fone2','Motorista'],['.tab','Operação'],
+  ['.painel-mod.ativo>div','Frota','Operação'],['.func-ia','IA'],['.func-ia .balao','IA'],['.func','Fiscal'],['.celulares>div','Motorista'],['.acesso','Motorista'],['.acesso-grid>div','Motorista','Frota'],
+  ['.fotos figure','Frota'],['.ideia','IA','Operação'],['.citacao','IA'],['.cta .wrap>*','Financeiro'],['.itens>*','Operação'],['#form','Fiscal']];
+const CURVA='cubic-bezier(.3,0,.2,1)',quem=new Map();let rolo,fila=[],olho=null;
+function prepara(){
+  rolo=document.createElement('div');rolo.className='ab-rolo';rolo.setAttribute('aria-hidden','true');document.body.append(rolo);
+  const poe=(el,g)=>{if(quem.has(el)||el.closest('#inicio'))return;quem.set(el,g);el.classList.remove('fade');el.classList.add('mt')};
+  GRUPOS.forEach(([sel,...n],i)=>document.querySelectorAll(sel).forEach(e=>poe(e,{tipo:'peca',id:i,n})));
+  document.querySelectorAll('section .eyebrow,section .lead').forEach(e=>poe(e,{tipo:'sobe'}));
+  document.querySelectorAll('section h2').forEach((e,i)=>poe(e,{tipo:'titulo',n:[['Operação','IA','Financeiro','Frota'][i%4]]}));
+  document.querySelectorAll('.estrada').forEach(e=>poe(e,{tipo:'estrada'}));
+}
+function liga(){
+  if(olho||!rolo)return;
+  olho=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){olho.unobserve(e.target);fila.push(e.target)}});if(fila.length){const f=fila;fila=[];toca(f)}},{rootMargin:'0px 0px -9% 0px',threshold:.05});
+  quem.forEach((g,el)=>olho.observe(el));
+}
+const naPagina=e=>{let x=0,y=0,o=e;while(o){x+=o.offsetLeft;y+=o.offsetTop;o=o.offsetParent}return{x,y,w:e.offsetWidth,h:e.offsetHeight}}; // posição final, sem contar animação em andamento
+function toca(els){
+  const lotes=new Map();
+  els.forEach(el=>{const g=quem.get(el);
+    if(g.tipo==='sobe'){el.classList.remove('mt');el.animate([{opacity:0,translate:'0 16px'},{opacity:1,translate:'0 0'}],{duration:450,easing:'ease-out'})}
+    else if(g.tipo==='titulo')titulo(el,g.n[0]);
+    else if(g.tipo==='estrada')estrada(el);
+    else{if(!lotes.has(g.id))lotes.set(g.id,{n:g.n,l:[]});lotes.get(g.id).l.push(el)}});
+  let atraso=0;const antes=[];
+  lotes.forEach(({n,l})=>{if(antes.some(p=>p.contains(l[0])))atraso+=420;antes.push(...l);const eq=l.length>3&&n.length>1?2:1,meio=Math.ceil(l.length/eq);
+    for(let i=0;i<eq;i++)carrega(l.slice(i*meio,(i+1)*meio),n[i],i?1:-1,atraso+i*90);
+    atraso+=Math.min(260,meio*130)});
+}
+function cursor(nome,pts,atraso,total){ // pts: [ms,x,y,curva até o próximo]
+  const [cor,tx]=CORES[nome],el=document.createElement('div');el.className='ab-cur';
+  el.innerHTML=`<svg viewBox="0 0 22 24"><path d="M2 2l6.2 18.5 3.6-7.6 7.8-3.2z" fill="${cor}" stroke="#08191c" stroke-width="1.6" stroke-linejoin="round"/></svg><span style="background:${cor};color:${tx}">${nome}</span>`;
+  rolo.append(el);
+  el.animate(pts.map(([ms,x,y,c],i)=>({offset:lim(ms/total),transform:`translate(${lim(x,4,innerWidth-24)}px,${y}px)`,easing:c||'ease-in-out',opacity:i===0||i===pts.length-1?0:1})),{duration:total,delay:atraso,fill:'both'}).finished.finally(()=>el.remove());
+}
+function carrega(l,nome,lado,atraso){
+  const b=l.map(naPagina),d=l.length>2?300:420,vao=90,ini=160,pts=[];
+  l.forEach((el,i)=>{const c=b[i],dx=lado*(i%2?.6:1)*Math.min(150,innerWidth*.16),dy=80+i*14,t=ini+i*(d+vao),g=document.createElement('div');
+    g.className='ab-planta';g.style.cssText=`left:${c.x}px;top:${c.y}px;width:${c.w}px;height:${c.h}px`;rolo.append(g);
+    g.animate([{opacity:0},{opacity:1}],{duration:140});setTimeout(()=>g.remove(),atraso+t+d);
+    el.classList.remove('mt');
+    el.animate([{opacity:0,translate:`${dx}px ${dy}px`,rotate:'0deg',scale:.92},{opacity:1,rotate:`${-lado*2.5}deg`,offset:.45},{opacity:1,translate:'0 0',rotate:'0deg',scale:1}],{duration:d,delay:atraso+t,easing:CURVA,fill:'backwards'});
+    const x=c.x+c.w*.8,y=c.y+Math.min(c.h*.7,innerHeight*.5);
+    if(!i)pts.push([0,x+dx*1.6,y+dy+60]);
+    pts.push([t,x+dx,y+dy,CURVA],[t+d,x,y]);
+    if(el.matches('.note'))el.querySelectorAll('.barras span').forEach((s,k)=>s.animate([{scale:'1 0',transformOrigin:'bottom'},{scale:'1 1',transformOrigin:'bottom'}],{duration:450,delay:atraso+t+d+k*50,easing:'ease-out',fill:'backwards'}))});
+  const f=pts[pts.length-1],T=f[0]+420;pts.push([T,f[1]+90*(lado||1),f[2]+120]);cursor(nome,pts,atraso,T);
+}
+function titulo(el,nome){
+  const s=separa(el),n=s.partes.length,d=Math.min(850,n*20),pos=s.partes.map(naPagina),pts=[];el.classList.remove('mt');
+  s.partes.forEach((p,i)=>p.animate([{opacity:0},{opacity:1}],{duration:60,delay:120+i/n*d,fill:'backwards'}));
+  el.querySelectorAll('em').forEach(m=>{const i=s.partes.findIndex(p=>m.contains(p));m.style.backgroundRepeat='no-repeat';m.animate([{backgroundSize:'0% 100%'},{backgroundSize:'100% 100%'}],{duration:(1-i/n)*d,delay:120+i/n*d,fill:'backwards'})});
+  for(let i=0;i<n;i+=2){const c=pos[i];pts.push([120+i/n*d,c.x+c.w,c.y+c.h*.62,'linear'])}
+  pts.unshift([0,pts[0][1]-30,pts[0][2]+60]);const f=pts[pts.length-1];pts.push([d+520,f[1]+70,f[2]+90]);
+  cursor(nome,pts,0,d+520);setTimeout(s.desfaz,d+260);
+}
+function estrada(el){ // o caminhão passa, a estrada aparece atrás dele e os pinos caem quando ele chega
+  const svg=el.querySelector('svg'),rua=el.querySelector('#rua'),L=rua.getTotalLength(),D=2000,pinos=[...el.querySelectorAll('.pino')];
+  const c=document.createElementNS(NS,'g');c.innerHTML='<use href="#cam-topo"/>';svg.append(c);el.classList.remove('mt');
+  pinos.forEach(p=>p.animate([{opacity:0,scale:.2},{opacity:1,scale:1.25,offset:.6},{opacity:1,scale:1}],{duration:320,delay:p.dataset.f*D,fill:'backwards'}));
+  const k=innerWidth<700?2.6:1.7,fundo=[...svg.children].filter(x=>x!==c);let t0=null;
+  const passo=a=>{t0??=a;const u=lim((a-t0)/D),p=rua.getPointAtLength(L*u),q=rua.getPointAtLength(Math.min(L,L*u+4)),o=rua.getPointAtLength(Math.max(0,L*u-4));
+    c.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-o.y,q.x-o.x)*57.2958}) scale(${k})`);
+    fundo.forEach(x=>x.style.clipPath=u<1?`path('M-80-80H${p.x}V400H-80Z')`:'');
+    if(u<1)requestAnimationFrame(passo);else c.remove()};
+  requestAnimationFrame(passo);
+}
+const pronto=()=>{raiz.classList.remove('ab-espera');historia(TH);liga()};
 if(calmo)pronto();
 else Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,900))]).then(()=>{
   try{
-    if((vista&&!CFG.sempre)||scrollY>40||location.hash.length>1){raiz.classList.remove('ab-espera');
+    prepara();
+    if(interna||scrollY>40||location.hash.length>1){raiz.classList.remove('ab-espera');liga();
       const vez=++volta;let i=null;const p=a=>{if(vez!==volta)return;i??=a;historia(Math.min(TH,(a-i)/1000));if(a-i<TH*1000)requestAnimationFrame(p)};requestAnimationFrame(p)}
     else inicia();
   }catch(e){console.error(e);if(ab)encerra();pronto()}
