@@ -236,6 +236,7 @@
   .acesso{margin-top:56px;background:var(--pet2);border:1px solid var(--linha);border-radius:20px;padding:34px}
   .acesso h3{font-size:34px;margin-bottom:6px} .acesso h3 em{font-style:normal;color:var(--lima)}
   .acesso>p{color:var(--cinza);margin-bottom:22px}
+  .acesso .breve{margin:22px 0 0}
   .acesso-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
   .acesso-grid div{background:var(--pet);border:1px solid var(--linha);border-radius:14px;padding:18px}
   .acesso-grid strong{display:block;font-size:16px;margin-bottom:4px}
@@ -499,8 +500,8 @@
         <div class="ic"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div>
         <div class="para">Para motoristas</div>
         <h3>P2 Driver</h3>
-        <p>O app do motorista: fretes perto dele, viagem passo a passo e conversa com a empresa.</p>
-        <ul><li>Cadastro com leitura da CNH</li><li>Fretes num raio que ele escolhe</li><li>Gratuito para o motorista</li></ul>
+        <p>O app do motorista: quanto entrou, quanto gastou e quanto sobrou de cada frete.</p>
+        <ul><li>Fretes, gastos e saldo a receber</li><li>Grátis para lançar e acompanhar</li><li>Plano de R$ 9,90 por mês com fotos e planilha</li></ul>
       </div>
       <div class="eco fade">
         <div class="ic"><svg viewBox="0 0 24 24"><path d="M3 16V7h11v9M14 10h4l3 3v3h-7"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
@@ -567,7 +568,7 @@
         <div class="sol fade"><h3>Gestão<em>de fretes</em></h3><p>Cada frete com etapa, responsável e tempo, do pedido à entrega.</p><i></i></div>
         <div class="sol fade"><h3>Emissão<em>e fiscal</em></h3><p>Conferência antes de emitir e alerta antes de virar multa.</p><i></i></div>
         <div class="sol fade"><h3>Gestão<em>financeira</em></h3><p>A receber, cobranças e divergências encontradas sozinhas.</p><i></i></div>
-        <div class="sol fade"><h3>Motorista<em>conectado</em></h3><p>Cargas, viagem, documentos e conversa no app P2 Driver.</p><i></i></div>
+        <div class="sol fade"><h3>Motorista<em>conectado</em></h3><p>Fretes, gastos e saldo a receber no app P2 Driver.</p><i></i></div>
         <div class="sol fade"><h3>Frota, oficina<em>e peças</em></h3><p>Manutenção no prazo, orçamento aprovado e peça certa.</p><i></i></div>
         <div class="sol fade"><h3>Dados<em>e indicadores</em></h3><p>Margem, custos e gargalos em um painel, sem relatório à mão.</p><i></i></div>
       </div>
@@ -579,9 +580,9 @@
           <div class="lin"><div>Cobrança acima do combinado<br><small>Fiscal · hoje</small></div><span class="pill medio">cobrar</span></div>
         </div>
         <div class="fone2"><div class="t"><div class="c"><small>Olá, motorista</small><b>R$ 8.420</b><small>a receber dos seus fretes</small></div>
-          <div class="atalhos"><div><i></i>Cargas</div><div><i></i>Viagem</div><div><i></i>Docs</div><div><i></i>Abastecer</div></div>
-          <div class="lin"><div>Próxima viagem<br><small>Carregamento amanhã, 7h</small></div><span class="pill lima">ver</span></div>
-          <div class="lin"><div>Revisão do caminhão<br><small>Faltam 1.200 km</small></div><span class="pill medio">agendar</span></div>
+          <div class="atalhos"><div><i></i>Fretes</div><div><i></i>Gastos</div><div><i></i>Contador</div><div><i></i>Serviços</div></div>
+          <div class="lin"><div>Sobrou no mês<br><small>Fretes menos gastos</small></div><span class="pill lima">ver</span></div>
+          <div class="lin"><div>CNH vence em 28 dias<br><small>Vencimentos</small></div><span class="pill medio">ver</span></div>
         </div></div>
       </div>
     </div>
@@ -711,33 +712,33 @@
 <section id="driver">
   <div class="wrap">
     <div class="eyebrow">P2 Driver</div>
-    <h2>O motorista no centro, <em>fora do WhatsApp.</em></h2>
-    <p class="lead">Um login só para trabalhar com várias transportadoras. Cada empresa vê só as viagens dela, e o histórico da conversa fica registrado.</p>
+    <h2>O motorista sabe <em>quanto sobrou.</em></h2>
+    <p class="lead">O P2 Driver é a carteira do caminhoneiro: cada frete, cada gasto e o que ainda falta receber. Nenhuma transportadora vê os números dele.</p>
     <div class="celulares">
-      <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Bem-vindo</b><span>Cadastro em 3 passos</span></div>
-        <div class="doc">Foto da CNH</div><div class="chk"><i>✓</i>Nome e categoria lidos</div><div class="chk"><i>✓</i>Placa do veículo</div><div class="btn-cel">Confirmar</div></div></div>
-        <figcaption>Cadastro com IA<small>Foto do documento, o app preenche</small></figcaption></div>
-      <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Cargas perto de você</b><span>Raio de 100 km</span></div>
-        <div class="radar"><i class="vc"></i><i style="left:22%;top:30%"></i><i style="left:70%;top:24%"></i><i style="left:64%;top:72%"></i></div>
-        <div class="lin"><div>Grãos · 32 t<br><small>a 18 km</small></div><span class="pill lima">ver</span></div><div class="lin"><div>Fertilizante · 28 t<br><small>a 41 km</small></div><span class="pill lima">ver</span></div></div></div>
-        <figcaption>Cargas por perto<small>No raio que o motorista escolher</small></figcaption></div>
-      <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Conversa</b><span>Com a transportadora</span></div>
-        <div class="balao ia">Carga liberada. Pode seguir para o carregamento.</div><div class="balao eu">Chego em 30 minutos.</div><div class="balao ia">Combinado. Envie a foto da nota pelo app.</div></div></div>
-        <figcaption>Conversa registrada<small>Fora do WhatsApp, com histórico</small></figcaption></div>
+      <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Sobrou no mês</b><span>Resumo</span></div>
+        <div class="lin"><div>Fretes</div><span class="pill">R$ 26.000</span></div><div class="lin"><div>Gastos</div><span class="pill">R$ 19.600</span></div><div class="lin"><div>Sobrou</div><span class="pill lima">R$ 6.400</span></div></div></div>
+        <figcaption>Quanto sobrou<small>Por dia, por frete e no mês</small></figcaption></div>
+      <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Falta receber</b><span>Saldo dos fretes</span></div>
+        <div class="lin"><div>Jataí a São Paulo<br><small>Adiantamento recebido</small></div><span class="pill lima">R$ 1.950</span></div><div class="lin"><div>São Paulo a BH<br><small>Saldo caiu</small></div><span class="pill">recebido</span></div></div></div>
+        <figcaption>Saldo a receber<small>Nenhum frete esquecido</small></figcaption></div>
+      <div class="fade"><div class="cel"><div class="tela"><div class="cab"><b>Gastos da viagem</b><span>Lançados na estrada</span></div>
+        <div class="lin"><div>Diesel</div><span class="pill">R$ 2.100</span></div><div class="lin"><div>Pedágio</div><span class="pill">R$ 340</span></div><div class="lin"><div>Pneu</div><span class="pill">R$ 180</span></div><div class="btn-cel">Lançar gasto</div></div></div>
+        <figcaption>Gastos na hora<small>Dá para lançar mesmo sem sinal</small></figcaption></div>
     </div>
     <div class="acesso fade">
       <h3>O motorista tem acesso <em>a tudo isso.</em></h3>
-      <p>No celular, gratuito, com um login só para todas as empresas com que trabalha.</p>
+      <p>No celular, sem baixar nada na loja. O básico é grátis. O plano de R$ 9,90 por mês guarda as fotos e gera a planilha. As telas acima são ilustrações.</p>
       <div class="acesso-grid">
-        <div><strong>Cargas por perto</strong><span>No raio que ele escolher.</span></div>
-        <div><strong>Viagem passo a passo</strong><span>Carregou, saiu, chegou, descarregou.</span></div>
-        <div><strong>Documentos da viagem</strong><span>Tudo à mão na hora da fiscalização.</span></div>
-        <div><strong>Recebimentos</strong><span>Quanto recebeu e quanto falta receber.</span></div>
-        <div><strong>Abastecimento</strong><span>Km e litros lançados no app.</span></div>
-        <div><strong>Manutenção</strong><span>Aviso de revisão e histórico do caminhão.</span></div>
-        <div><strong>Oficina e peças</strong><span>Orçamento e pedido sem sair do app.</span></div>
-        <div><strong>Conversa com a empresa</strong><span>Combinado registrado, fora do WhatsApp.</span></div>
+        <div><strong>Quanto sobrou</strong><span>Por dia, por frete e no mês.</span></div>
+        <div><strong>Saldo a receber</strong><span>Quanto recebeu e quanto falta receber.</span></div>
+        <div><strong>Gastos da viagem</strong><span>Diesel, pedágio, pneu e o que mais aparecer.</span></div>
+        <div><strong>Vencimentos</strong><span>Aviso no app a partir de 30 dias antes.</span></div>
+        <div><strong>Sem sinal</strong><span>Lance o frete e o gasto. O app envia quando o sinal voltar.</span></div>
+        <div><strong>Serviços e peças</strong><span>Parceiros cadastrados para o motorista procurar e chamar.</span></div>
+        <div><strong>Fotos e comprovantes</strong><span>Guardados junto do gasto, no plano pago.</span></div>
+        <div><strong>Mês para o contador</strong><span>Planilha pronta para baixar, no plano pago.</span></div>
       </div>
+      <p class="breve"><strong>Em breve:</strong> fretes perto do motorista, viagem passo a passo e conversa com a transportadora.</p>
     </div>
   </div>
 </section>
